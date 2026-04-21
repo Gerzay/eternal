@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بركات دايمة — App Darija</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9941A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5E6C0;
+    --teal: #1A5C5A;
+    --teal-light: #2A7D7A;
+    --teal-pale: #E0F0EF;
+    --cream: #FBF6EC;
+    --ink: #1E1A14;
+    --ink-soft: #4A4035;
+    --border: #D4C4A0;
+    --shadow: rgba(26,20,10,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--teal);
+    padding: 20px 24px 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .app-title {
+    display: flex; flex-direction: column;
+  }
+  .app-title .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem; color: var(--gold-light);
+    line-height: 1.2; direction: rtl;
+  }
+  .app-title .french {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.75rem; color: rgba(255,255,255,0.7);
+    font-style: italic; letter-spacing: 0.04em;
+  }
+  .badge {
+    background: var(--gold); color: white;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex; gap: 0;
+  }
+  .tab-btn {
+    flex: 1; padding: 12px 8px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.55);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold-light);
+  }
+  .tab-btn:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+  /* ── MAIN ── */
+  .panel { display: none; padding: 20px 16px 80px; max-width: 680px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* ── ORNAMENT ── */
+  .ornament {
+    text-align: center; font-size: 1.4rem;
+    color: var(--gold); margin: 16px 0 24px;
+    letter-spacing: 0.3em;
+  }
+
+  /* ══════════════════════════════
+     PANEL 1 — LECTEUR
+  ══════════════════════════════ */
+  .section-card {
+    background: white; border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    box-shadow: 0 1px 6px var(--shadow);
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; cursor: pointer;
+    background: white; transition: background 0.15s;
+  }
+  .section-header:hover { background: var(--gold-pale); }
+  .section-header.open { background: var(--teal); }
+  .section-header.open .section-num { color: var(--gold-light); }
+  .section-header.open .section-title-fr { color: white; }
+  .section-header.open .section-title-ar { color: rgba(255,255,255,0.75); }
+  .section-header.open .chevron { color: var(--gold-light); transform: rotate(180deg); }
+
+  .section-num {
+    font-size: 0.7rem; font-weight: 700; color: var(--gold);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    min-width: 28px;
+  }
+  .section-titles { flex: 1; margin: 0 12px; }
+  .section-title-fr {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.9rem; color: var(--ink); line-height: 1.3;
+  }
+  .section-title-ar {
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem; color: var(--ink-soft);
+    direction: rtl; margin-top: 2px;
+  }
+  .chevron {
+    font-size: 0.8rem; color: var(--border);
+    transition: transform 0.2s;
+  }
+
+  .section-body { display: none; }
+  .section-body.open { display: block; }
+
+  .bilingual {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-top: 1px solid var(--border);
+  }
+  .lang-col {
+    padding: 18px;
+  }
+  .lang-col.fr { border-right: 1px solid var(--border); }
+  .lang-col.ar { direction: rtl; }
+  .lang-label {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 10px;
+    padding-bottom: 6px; border-bottom: 2px solid;
+  }
+  .lang-col.fr .lang-label { color: var(--teal); border-color: var(--teal-pale); }
+  .lang-col.ar .lang-label { color: var(--gold); border-color: var(--gold-pale); font-family: 'Amiri', serif; font-size: 0.75rem; letter-spacing: 0; }
+  .lang-col.fr p { font-size: 0.88rem; line-height: 1.65; color: var(--ink-soft); }
+  .lang-col.ar p { font-family: 'Amiri', serif; font-size: 1.05rem; line-height: 1.75; color: var(--ink); }
+
+  .verse-ref {
+    font-size: 0.72rem; color: var(--gold); font-style: italic;
+    margin-top: 8px; display: block;
+  }
+
+  .key-phrase {
+    background: var(--teal-pale); border-left: 3px solid var(--teal);
+    padding: 10px 14px; margin: 8px 0;
+    border-radius: 0 6px 6px 0; font-size: 0.85rem; line-height: 1.5;
+  }
+  .key-phrase.ar { 
+    background: var(--gold-pale); border-left: none; border-right: 3px solid var(--gold);
+    border-radius: 6px 0 0 6px;
+    font-family: 'Amiri', serif; font-size: 1rem;
+  }
+
+  /* ══════════════════════════════
+     PANEL 2 — FLASHCARDS
+  ══════════════════════════════ */
+  .fc-counter {
+    text-align: center; font-size: 0.75rem; color: var(--ink-soft);
+    margin-bottom: 20px; letter-spacing: 0.06em;
+  }
+  .fc-counter span { color: var(--teal); font-weight: 700; }
+
+  .flashcard-wrap {
+    perspective: 1000px; height: 240px; margin-bottom: 24px; cursor: pointer;
+  }
+  .flashcard {
+    width: 100%; height: 100%;
+    position: relative; transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 16px;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; border-radius: 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 28px; text-align: center;
+    box-shadow: 0 4px 24px var(--shadow);
+  }
+  .fc-front {
+    background: var(--teal);
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(201,148,26,0.15) 0%, transparent 60%);
+  }
+  .fc-back {
+    background: white;
+    border: 2px solid var(--gold-pale);
+    transform: rotateY(180deg);
+  }
+
+  .fc-darija {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem; color: white;
+    direction: rtl; line-height: 1.3; margin-bottom: 12px;
+  }
+  .fc-transcription {
+    font-size: 0.82rem; color: rgba(255,255,255,0.65);
+    font-style: italic; letter-spacing: 0.03em;
+  }
+  .fc-french {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.4rem; color: var(--teal); margin-bottom: 10px;
+  }
+  .fc-example {
+    font-size: 0.8rem; color: var(--ink-soft); line-height: 1.5;
+    border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px;
+    width: 100%;
+  }
+  .fc-example .ex-ar { font-family: 'Amiri', serif; font-size: 1rem; direction: rtl; color: var(--gold); }
+  .fc-example .ex-fr { font-style: italic; margin-top: 4px; }
+
+  .flip-hint {
+    text-align: center; font-size: 0.72rem; color: var(--ink-soft);
+    margin-bottom: 20px; opacity: 0.7;
+  }
+  .flip-hint span { color: var(--gold); }
+
+  .fc-nav {
+    display: flex; gap: 12px; justify-content: center; align-items: center;
+    margin-bottom: 20px;
+  }
+  .fc-nav button {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--teal); background: white;
+    color: var(--teal); font-size: 1.1rem; cursor: pointer;
+    transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+  }
+  .fc-nav button:hover { background: var(--teal); color: white; }
+  .fc-nav button:disabled { opacity: 0.3; cursor: default; }
+  .fc-nav .fc-idx {
+    font-size: 0.85rem; color: var(--ink-soft); min-width: 70px; text-align: center;
+  }
+
+  .category-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+  }
+  .cat-btn {
+    padding: 6px 14px; border-radius: 20px; font-size: 0.72rem;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    border: 1px solid var(--border); background: white; cursor: pointer;
+    transition: all 0.15s; color: var(--ink-soft);
+  }
+  .cat-btn.active { background: var(--teal); color: white; border-color: var(--teal); }
+
+  /* ══════════════════════════════
+     PANEL 3 — QUIZ
+  ══════════════════════════════ */
+  .quiz-header {
+    background: white; border-radius: 12px; padding: 16px;
+    border: 1px solid var(--border); margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .quiz-score {
+    font-size: 0.78rem; color: var(--ink-soft);
+  }
+  .quiz-score strong { color: var(--teal); font-size: 1.1rem; }
+  .progress-bar {
+    height: 6px; background: var(--border); border-radius: 3px; flex: 1; margin: 0 16px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--gold); border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .quiz-q-num { font-size: 0.75rem; color: var(--ink-soft); white-space: nowrap; }
+
+  .quiz-card {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border); padding: 24px;
+    box-shadow: 0 2px 12px var(--shadow); margin-bottom: 20px;
+  }
+  .quiz-type-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .badge-vocab { background: var(--teal-pale); color: var(--teal); }
+  .badge-phrase { background: var(--gold-pale); color: #8B6010; }
+  .badge-content { background: #EDE8F8; color: #5B4B8A; }
+
+  .quiz-question {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.05rem; line-height: 1.5; color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .quiz-question.ar {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem; direction: rtl; line-height: 1.6;
+    color: var(--teal);
+  }
+  .quiz-sub { font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 20px; font-style: italic; }
+
+  .quiz-options {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .quiz-option {
+    padding: 12px 16px; border-radius: 10px;
+    border: 2px solid var(--border); background: white;
+    cursor: pointer; text-align: left; font-size: 0.88rem;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.15s; line-height: 1.4; color: var(--ink);
+  }
+  .quiz-option:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-pale); }
+  .quiz-option.correct { border-color: #2A7A3B; background: #EAF5EC; color: #1A5025; }
+  .quiz-option.wrong { border-color: #B94040; background: #FBE8E8; color: #7A1A1A; }
+  .quiz-option.reveal { border-color: #2A7A3B; background: #EAF5EC; color: #1A5025; }
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 16px; padding: 14px; border-radius: 10px;
+    display: none; animation: fadeIn 0.3s;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: #EAF5EC; border: 1px solid #B0D8B8; }
+  .quiz-feedback.wrong-fb { background: #FBE8E8; border: 1px solid #EABABA; }
+  .quiz-feedback .fb-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
+  .quiz-feedback.correct-fb .fb-title { color: #1A5025; }
+  .quiz-feedback.wrong-fb .fb-title { color: #7A1A1A; }
+  .quiz-feedback .fb-text { font-size: 0.82rem; line-height: 1.5; color: var(--ink-soft); }
+  .quiz-feedback .fb-ar { font-family: 'Amiri', serif; font-size: 1rem; direction: rtl; color: var(--gold); margin-top: 6px; }
+
+  .btn-next {
+    display: none; width: 100%; padding: 14px;
+    background: var(--teal); color: white; border: none;
+    border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; margin-top: 14px; transition: background 0.15s;
+    font-family: 'Source Sans 3', sans-serif; letter-spacing: 0.04em;
+  }
+  .btn-next:hover { background: var(--teal-light); }
+  .btn-next.show { display: block; }
+
+  .quiz-complete {
+    text-align: center; padding: 40px 20px; display: none;
+  }
+  .quiz-complete.show { display: block; }
+  .qc-icon { font-size: 3rem; margin-bottom: 16px; }
+  .qc-title { font-family: 'Libre Baskerville', serif; font-size: 1.4rem; color: var(--teal); margin-bottom: 8px; }
+  .qc-score { font-size: 2.5rem; font-weight: 700; color: var(--gold); margin: 12px 0; }
+  .qc-msg { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.5; }
+  .qc-ar { font-family: 'Amiri', serif; font-size: 1.3rem; direction: rtl; color: var(--teal); margin-bottom: 20px; }
+  .btn-restart {
+    padding: 12px 32px; background: var(--gold); color: white;
+    border: none; border-radius: 24px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .btn-restart:hover { background: var(--gold-light); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)} }
+
+  /* ══════════════════════════════
+     PANEL 4 — PRATIQUE
+  ══════════════════════════════ */
+  .pratique-section {
+    background: white; border-radius: 14px; padding: 20px;
+    border: 1px solid var(--border); margin-bottom: 20px;
+    box-shadow: 0 1px 6px var(--shadow);
+  }
+  .pratique-label {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pratique-label::after { content: ''; flex: 1; height: 1px; background: var(--gold-pale); }
+
+  .fill-sentence {
+    font-family: 'Amiri', serif; font-size: 1.25rem;
+    direction: rtl; line-height: 2; color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .fill-sentence .blank {
+    display: inline-block; min-width: 80px; border-bottom: 2px solid var(--gold);
+    margin: 0 6px; text-align: center; cursor: pointer;
+    color: transparent; background: var(--gold-pale);
+    border-radius: 4px; padding: 0 8px;
+    transition: all 0.2s;
+  }
+  .fill-sentence .blank.revealed { color: var(--teal); background: var(--teal-pale); border-color: var(--teal); }
+  .fill-fr { font-size: 0.82rem; color: var(--ink-soft); font-style: italic; margin-bottom: 14px; direction: ltr; }
+
+  .fill-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; direction: rtl; }
+  .fill-opt {
+    padding: 6px 14px; border-radius: 20px;
+    border: 1.5px solid var(--border); background: var(--cream);
+    font-family: 'Amiri', serif; font-size: 1rem; cursor: pointer;
+    transition: all 0.15s; color: var(--ink);
+  }
+  .fill-opt:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .fill-opt.used { opacity: 0.3; cursor: default; pointer-events: none; }
+  .fill-opt.correct-anim { animation: pop 0.3s; border-color: var(--teal); background: var(--teal-pale); }
+  .fill-opt.wrong-anim { border-color: #B94040; background: #FBE8E8; animation: pop 0.3s; }
+
+  .fill-result { font-size: 0.8rem; min-height: 20px; margin-top: 6px; font-style: italic; }
+  .fill-result.ok { color: #2A7A3B; }
+  .fill-result.ko { color: #B94040; }
+
+  .btn-reveal {
+    padding: 7px 18px; border-radius: 20px; font-size: 0.78rem;
+    border: 1px solid var(--border); background: white; cursor: pointer;
+    color: var(--ink-soft); transition: all 0.15s;
+  }
+  .btn-reveal:hover { background: var(--gold-pale); border-color: var(--gold); }
+
+  /* Ministry dialogue */
+  .dialogue-card {
+    background: var(--teal); border-radius: 14px; padding: 20px;
+    margin-bottom: 16px; color: white;
+    box-shadow: 0 2px 10px rgba(26,92,90,0.3);
+  }
+  .dialogue-situation {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 12px;
+  }
+  .dialogue-line { margin-bottom: 12px; }
+  .dialogue-who {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 4px;
+    opacity: 0.7;
+  }
+  .dialogue-ar {
+    font-family: 'Amiri', serif; font-size: 1.15rem;
+    direction: rtl; line-height: 1.5; color: white;
+  }
+  .dialogue-fr {
+    font-size: 0.8rem; color: rgba(255,255,255,0.65);
+    font-style: italic; margin-top: 3px;
+  }
+  .dialogue-tip {
+    background: rgba(255,255,255,0.1); border-radius: 8px;
+    padding: 10px 14px; margin-top: 12px; font-size: 0.78rem;
+    color: rgba(255,255,255,0.8); border-left: 3px solid var(--gold-light);
+  }
+
+  /* grammar note */
+  .grammar-box {
+    background: #F0EBF8; border: 1px solid #C8B8E8;
+    border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .grammar-title {
+    font-size: 0.7rem; font-weight: 700; color: #5B4B8A;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .grammar-row {
+    display: flex; gap: 12px; align-items: baseline;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .grammar-ar { font-family: 'Amiri', serif; font-size: 1.1rem; direction: rtl; color: var(--teal); min-width: 120px; }
+  .grammar-translit { font-size: 0.78rem; color: var(--ink-soft); font-style: italic; min-width: 100px; }
+  .grammar-fr { font-size: 0.82rem; color: var(--ink); }
+
+  /* geometric deco */
+  .geo-divider {
+    display: flex; align-items: center; gap: 10px; margin: 20px 0;
+    color: var(--border);
+  }
+  .geo-divider::before, .geo-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .geo-divider span { font-size: 0.9rem; color: var(--gold); }
+
+  /* ══════════════════════════════
+     PANEL B1 — 300 MOTS
+  ══════════════════════════════ */
+  .b1-header {
+    background: var(--teal); border-radius: 12px; padding: 16px 18px;
+    margin-bottom: 20px; color: white;
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(201,148,26,0.2) 0%, transparent 60%);
+  }
+  .b1-header h2 {
+    font-family: 'Amiri', serif; font-size: 1.3rem; direction: rtl;
+    color: var(--gold-light); margin-bottom: 4px;
+  }
+  .b1-header p { font-size: 0.78rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .b1-stats { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .b1-stat { font-size: 0.68rem; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
+  .b1-stat strong { color: var(--gold2); font-size: 1rem; display: block; }
+
+  .b1-filter-bar {
+    display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;
+  }
+  .b1-search {
+    flex: 1; min-width: 150px;
+    padding: 8px 14px; border-radius: 20px;
+    border: 1.5px solid var(--border); background: white;
+    font-size: 0.82rem; font-family: 'Source Sans 3', sans-serif;
+    color: var(--ink); outline: none;
+    transition: border-color 0.15s;
+  }
+  .b1-search:focus { border-color: var(--teal); }
+  .b1-search::placeholder { color: var(--border); }
+
+  .b1-theme-btn {
+    padding: 5px 12px; border-radius: 16px; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--border); background: white; cursor: pointer;
+    transition: all 0.15s; color: var(--ink-soft); white-space: nowrap;
+  }
+  .b1-theme-btn.active { background: var(--teal); color: white; border-color: var(--teal); }
+
+  .b1-progress {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .b1-progress-bar {
+    flex: 1; height: 8px; background: var(--parchment); border-radius: 4px; overflow: hidden;
+  }
+  .b1-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 4px; transition: width 0.4s ease;
+  }
+  .b1-progress-label { font-size: 0.72rem; color: var(--ink-soft); white-space: nowrap; }
+  .b1-progress-count { font-size: 0.82rem; font-weight: 700; color: var(--teal); white-space: nowrap; }
+
+  .b1-theme-group { margin-bottom: 20px; }
+  .b1-theme-title {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px; padding: 0 4px;
+  }
+  .b1-theme-title::after { content: ''; flex: 1; height: 1px; background: var(--gold-pale); }
+  .b1-theme-count {
+    background: var(--gold-pale); color: #8B6010;
+    font-size: 0.6rem; padding: 1px 6px; border-radius: 8px; font-weight: 700;
+  }
+
+  .b1-word-grid { display: flex; flex-direction: column; gap: 6px; }
+  .b1-word {
+    background: white; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .b1-word:hover { border-color: var(--teal); background: var(--teal-pale); }
+  .b1-word.known { border-color: var(--teal); background: var(--teal-pale); }
+  .b1-word.known .b1-ar { color: var(--teal); }
+  .b1-word-check {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    border: 2px solid var(--border); display: flex; align-items: center;
+    justify-content: center; font-size: 0.7rem; color: transparent;
+    transition: all 0.15s;
+  }
+  .b1-word.known .b1-word-check {
+    background: var(--teal); border-color: var(--teal); color: white;
+  }
+  .b1-ar {
+    font-family: 'Amiri', serif; font-size: 1.05rem; direction: rtl;
+    color: var(--ink); min-width: 80px;
+  }
+  .b1-sep { color: var(--border); font-size: 0.7rem; }
+  .b1-translit { font-size: 0.72rem; color: var(--gold); font-style: italic; min-width: 80px; }
+  .b1-fr { font-size: 0.82rem; color: var(--ink-soft); flex: 1; }
+  .b1-level {
+    font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em;
+    padding: 2px 6px; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
+  }
+  .b1-level.core { background: #E8F5E9; color: #2E7D32; }
+  .b1-level.important { background: var(--gold-pale); color: #7A5C00; }
+  .b1-level.advanced { background: var(--plum-pale); color: var(--plum); }
+
+  .b1-word-detail {
+    display: none; padding: 10px 14px; border-top: 1px solid var(--border);
+    background: var(--cream); border-radius: 0 0 10px 10px;
+  }
+  .b1-word.expanded .b1-word-detail { display: block; }
+  .b1-word.expanded { border-radius: 10px 10px 10px 10px; border-color: var(--teal); }
+  .b1-example-ar {
+    font-family: 'Amiri', serif; font-size: 1rem; direction: rtl;
+    color: var(--teal); margin-bottom: 3px;
+  }
+  .b1-example-fr { font-size: 0.78rem; color: var(--ink-soft); font-style: italic; }
+  .b1-note { font-size: 0.72rem; color: var(--gold); margin-top: 6px; }
+
+  .b1-empty { text-align: center; padding: 40px 20px; color: var(--ink-soft); font-size: 0.85rem; }
+
+  /* ── AUDIO ── */
+  .speak-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--teal-pale); border: 1px solid var(--teal);
+    color: var(--teal); font-size: 0.75rem; cursor: pointer;
+    transition: all 0.15s; flex-shrink: 0; vertical-align: middle;
+  }
+  .speak-btn:hover { background: var(--teal); color: white; }
+  .speak-btn.playing { background: var(--teal); color: white; animation: pulse 0.6s infinite alternate; }
+  @keyframes pulse { from { opacity:1; } to { opacity:0.6; } }
+
+  .speak-btn-lg {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 20px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; font-size: 0.72rem; cursor: pointer;
+    transition: all 0.15s; margin-top: 10px;
+  }
+  .speak-btn-lg:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── GUIDE ── */
+  .guide-hero {
+    background: var(--teal); border-radius: 14px; padding: 22px 20px;
+    margin-bottom: 20px; text-align: center;
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(201,148,26,0.2) 0%, transparent 60%);
+  }
+  .guide-hero h2 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold-light); direction: rtl; margin-bottom: 6px; }
+  .guide-hero p { font-size: 0.8rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+  .guide-tab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .guide-tab-card {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; cursor: pointer; transition: all 0.15s;
+  }
+  .guide-tab-card:hover { border-color: var(--teal); background: var(--teal-pale); }
+  .guide-tab-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+  .guide-tab-name { font-weight: 700; font-size: 0.82rem; color: var(--ink); margin-bottom: 3px; }
+  .guide-tab-desc { font-size: 0.72rem; color: var(--ink-soft); line-height: 1.4; }
+
+  .guide-section { margin-bottom: 20px; }
+  .guide-section h3 {
+    font-family: 'Libre Baskerville', serif; font-size: 0.92rem; color: var(--teal);
+    margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--teal-pale);
+  }
+  .guide-step {
+    display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start;
+  }
+  .guide-step-n {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--teal);
+    color: white; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .guide-step-body { flex: 1; }
+  .guide-step-title { font-weight: 600; font-size: 0.82rem; color: var(--ink); margin-bottom: 2px; }
+  .guide-step-desc { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.5; }
+
+  .guide-tip {
+    background: var(--gold-pale); border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 10px;
+    font-size: 0.78rem; color: var(--ink2); line-height: 1.5;
+  }
+  .guide-tip strong { color: var(--gold); }
+
+  .guide-schedule {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; margin-bottom: 16px;
+  }
+  .guide-sched-row {
+    display: flex; gap: 0; border-bottom: 1px solid var(--parchment);
+  }
+  .guide-sched-row:last-child { border-bottom: none; }
+  .guide-sched-day {
+    background: var(--teal); color: white; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 10px;
+    min-width: 55px; display: flex; align-items: center;
+  }
+  .guide-sched-tasks {
+    padding: 8px 14px; font-size: 0.78rem; color: var(--ink-soft); line-height: 1.6; flex: 1;
+  }
+
+
+  /* ══════════════════════════════
+     PANEL SRS — MÉMORISATION
+  ══════════════════════════════ */
+
+  /* Stats bar */
+  .srs-stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; margin-bottom: 18px;
+  }
+  .srs-stat-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 10px; text-align: center;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .srs-stat-n { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+  .srs-stat-n.due   { color: var(--rust); }
+  .srs-stat-n.done  { color: var(--teal); }
+  .srs-stat-n.streak { color: var(--gold); }
+  .srs-stat-l { font-size: 0.62rem; color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+  /* Streak calendar */
+  .streak-cal {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .streak-cal h4 { font-size: 0.68rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .cal-grid { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+  .cal-day {
+    width: 30px; height: 30px; border-radius: 6px;
+    background: var(--parchment); display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 0.55rem; color: var(--ink-soft); cursor: default;
+    border: 1px solid var(--border);
+  }
+  .cal-day.studied { background: var(--teal); color: white; border-color: var(--teal); }
+  .cal-day.today { border: 2px solid var(--gold); }
+  .cal-day .cd-n { font-size: 0.7rem; font-weight: 700; }
+  .cal-day .cd-l { font-size: 0.5rem; opacity: 0.75; }
+  .streak-label { text-align: center; margin-top: 8px; font-size: 0.75rem; color: var(--gold); font-weight: 600; }
+
+  /* Session timer */
+  .session-bar {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .timer-display {
+    font-size: 1.6rem; font-weight: 700; color: var(--teal);
+    font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+    min-width: 80px;
+  }
+  .timer-btns { display: flex; gap: 8px; }
+  .timer-btn {
+    padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.15s;
+  }
+  .timer-start { background: var(--teal); color: white; }
+  .timer-start:hover { background: var(--teal-light); }
+  .timer-stop { background: var(--rust-pale); color: var(--rust); border: 1px solid var(--rust); }
+  .timer-stop:hover { background: var(--rust); color: white; }
+  .timer-reset { background: var(--parchment); color: var(--ink-soft); border: 1px solid var(--border); }
+  .session-today { font-size: 0.72rem; color: var(--ink-soft); margin-left: auto; text-align: right; }
+  .session-today strong { display: block; color: var(--teal); font-size: 0.9rem; }
+
+  /* SRS mode selector */
+  .srs-mode-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+  .srs-mode-btn {
+    flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--border);
+    background: white; cursor: pointer; text-align: center; transition: all 0.15s;
+  }
+  .srs-mode-btn.active { border-color: var(--teal); background: var(--teal-pale); }
+  .srs-mode-btn .mb-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
+  .srs-mode-btn .mb-label { font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); }
+  .srs-mode-btn.active .mb-label { color: var(--teal); }
+
+  /* SRS card area */
+  .srs-card-area { margin-bottom: 20px; }
+
+  .srs-card {
+    background: var(--teal); border-radius: 16px; padding: 28px 22px;
+    text-align: center; min-height: 200px;
+    display: flex; flex-direction: column; justify-content: center;
+    box-shadow: 0 4px 20px rgba(26,92,90,0.25);
+    background-image: radial-gradient(ellipse at 80% 20%, rgba(201,148,26,0.15) 0%, transparent 60%);
+    position: relative;
+  }
+  .srs-card-fr {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.2rem; color: white; margin-bottom: 6px; line-height: 1.4;
+  }
+  .srs-card-hint {
+    font-size: 0.72rem; color: rgba(255,255,255,0.5); font-style: italic;
+  }
+  .srs-card-ar {
+    font-family: 'Amiri', serif; font-size: 2rem; direction: rtl;
+    color: white; line-height: 1.3; margin-bottom: 8px;
+  }
+  .srs-card-translit { font-size: 0.8rem; color: var(--gold-light); font-style: italic; margin-bottom: 10px; }
+  .srs-card-example {
+    font-family: 'Amiri', serif; font-size: 1rem; direction: rtl;
+    color: rgba(255,255,255,0.75); margin-top: 8px; line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.15); padding-top: 10px;
+  }
+  .srs-card-num {
+    position: absolute; top: 12px; right: 14px;
+    font-size: 0.65rem; color: rgba(255,255,255,0.4); letter-spacing: 0.06em;
+  }
+
+  /* Recall input */
+  .recall-input-wrap { margin: 14px 0; }
+  .recall-input {
+    width: 100%; padding: 12px 16px; border-radius: 10px;
+    border: 2px solid var(--border); background: white;
+    font-family: 'Amiri', serif; font-size: 1.3rem; direction: rtl;
+    color: var(--ink); outline: none; text-align: center;
+    transition: border-color 0.15s;
+  }
+  .recall-input:focus { border-color: var(--teal); }
+  .recall-input.correct { border-color: #2A7A3B; background: #EAF5EC; }
+  .recall-input.wrong   { border-color: var(--rust); background: #FBE8E8; }
+  .recall-check-btn {
+    width: 100%; padding: 12px; background: var(--gold); color: white;
+    border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; margin-top: 8px; transition: background 0.15s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .recall-check-btn:hover { background: var(--gold-light); }
+  .recall-feedback { font-size: 0.82rem; margin-top: 8px; text-align: center; min-height: 22px; }
+  .recall-feedback.ok  { color: #2A7A3B; }
+  .recall-feedback.ko  { color: var(--rust); }
+
+  /* SRS rating buttons */
+  .srs-ratings {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-top: 14px;
+  }
+  .srs-rating {
+    padding: 10px 6px; border-radius: 10px; border: none;
+    cursor: pointer; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.04em; transition: all 0.15s;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .srs-rating .ri { font-size: 1rem; }
+  .srs-rating.r0 { background: #FBE8E8; color: var(--rust); }
+  .srs-rating.r1 { background: #FFF3E0; color: #E65100; }
+  .srs-rating.r2 { background: var(--gold-pale); color: #7A5C00; }
+  .srs-rating.r3 { background: var(--teal-pale); color: var(--teal); }
+  .srs-rating:hover { filter: brightness(0.94); transform: translateY(-1px); }
+
+  /* SRS empty / done states */
+  .srs-done {
+    background: white; border: 1px solid var(--border); border-radius: 16px;
+    padding: 36px 20px; text-align: center;
+  }
+  .srs-done .sd-icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .srs-done .sd-title { font-family: 'Libre Baskerville', serif; font-size: 1.1rem; color: var(--teal); margin-bottom: 6px; }
+  .srs-done .sd-ar { font-family: 'Amiri', serif; font-size: 1.2rem; direction: rtl; color: var(--gold); margin-bottom: 10px; }
+  .srs-done .sd-msg { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+  .btn-srs-reset {
+    display: inline-block; margin-top: 16px; padding: 10px 24px;
+    background: var(--teal); color: white; border: none; border-radius: 20px;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="app-title">
+      <span class="arabic">بركات دايمة</span>
+      <span class="french">Bénédictions Éternelles — App Darija</span>
+    </div>
+    <span class="badge">برج المراقبة</span>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('reader')">📖 Lecteur</button>
+    <button class="tab-btn" onclick="switchTab('cards')">🎴 Flashcards</button>
+    <button class="tab-btn" onclick="switchTab('quiz')">📝 Quiz</button>
+    <button class="tab-btn" onclick="switchTab('pratique')">🗣️ Pratique</button>
+    <button class="tab-btn" onclick="switchTab('b1')">📚 300 Mots</button>
+    <button class="tab-btn" onclick="switchTab('srs')">🧠 SRS</button>
+    <button class="tab-btn" onclick="switchTab('guide')">❓ Guide</button>
+  </div>
+</header>
+
+<!-- ══════════ PANEL: LECTEUR ══════════ -->
+<div id="panel-reader" class="panel active">
+  <div class="ornament">❖ ✦ ❖</div>
+  <div id="sections-container"></div>
+</div>
+
+<!-- ══════════ PANEL: FLASHCARDS ══════════ -->
+<div id="panel-cards" class="panel">
+  <div class="ornament">❖ ✦ ❖</div>
+  <div class="category-tabs" id="cat-tabs"></div>
+  <div class="fc-counter">Carte <span id="fc-cur">1</span> sur <span id="fc-total">1</span></div>
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="the-card">
+      <div class="fc-face fc-front">
+        <div class="fc-darija" id="fc-darija-text">—</div>
+        <div class="fc-transcription" id="fc-translit">—</div>
+        <button id="fc-audio-front" class="speak-btn-lg" onclick="event.stopPropagation();speak(document.getElementById('fc-darija-text').textContent)">🔊 Écouter</button>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-french" id="fc-french-text">—</div>
+        <div class="fc-example">
+          <div class="ex-ar" id="fc-ex-ar">—</div>
+          <div class="ex-fr" id="fc-ex-fr">—</div>
+        </div>
+        <button id="fc-audio-back" class="speak-btn-lg" onclick="event.stopPropagation();speak(document.getElementById('fc-ex-ar').textContent)">🔊 Exemple</button>
+      </div>
+    </div>
+  </div>
+  <p class="flip-hint">Touche la carte pour retourner · <span>↩ retourner</span></p>
+  <div class="fc-nav">
+    <button id="btn-prev" onclick="prevCard()">‹</button>
+    <span class="fc-idx" id="fc-idx-txt">1 / 30</span>
+    <button id="btn-next-fc" onclick="nextCard()">›</button>
+  </div>
+</div>
+
+<!-- ══════════ PANEL: QUIZ ══════════ -->
+<div id="panel-quiz" class="panel">
+  <div class="ornament">❖ ✦ ❖</div>
+  <div class="quiz-header">
+    <div class="quiz-score">Score: <strong id="q-score">0</strong></div>
+    <div class="progress-bar"><div class="progress-fill" id="q-progress" style="width:0%"></div></div>
+    <div class="quiz-q-num" id="q-num">Q 1 / 20</div>
+  </div>
+  <div id="quiz-container"></div>
+  <div class="quiz-complete" id="quiz-complete">
+    <div class="qc-icon">🌟</div>
+    <div class="qc-title">Marhaba bik! Quiz terminé</div>
+    <div class="qc-score" id="qc-final">0 / 20</div>
+    <div class="qc-ar" id="qc-ar-msg">مبروك!</div>
+    <div class="qc-msg" id="qc-msg">—</div>
+    <button class="btn-restart" onclick="restartQuiz()">Recommencer ↺</button>
+  </div>
+</div>
+
+<!-- ══════════ PANEL: PRATIQUE ══════════ -->
+<div id="panel-pratique" class="panel">
+  <div class="ornament">❖ ✦ ❖</div>
+
+  <!-- FILL IN THE BLANK -->
+  <div class="pratique-section">
+    <div class="pratique-label">✏️ Compléter la phrase</div>
+    <p style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:16px;">Clique sur le bon mot pour compléter chaque phrase tirée de la brochure.</p>
+    <div id="fill-container"></div>
+  </div>
+
+  <!-- GRAMMAR NOTES -->
+  <div class="pratique-section">
+    <div class="pratique-label">📐 Grammaire Darija — Verbes du présent</div>
+    <p style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:14px;">En darija marocaine, les verbes au présent utilisent des préfixes. Voici les patterns tirés de la brochure :</p>
+    <div class="grammar-box">
+      <div class="grammar-title">Préfixe كي– (kiy-) = il/elle… (action habituelle)</div>
+      <div class="grammar-row"><span class="grammar-ar">كيحبّنا</span><span class="grammar-translit">kyyḥabbna</span><span class="grammar-fr">il nous aime</span></div>
+      <div class="grammar-row"><span class="grammar-ar">كيرزقنا</span><span class="grammar-translit">kyyrzqna</span><span class="grammar-fr">il nous nourrit</span></div>
+      <div class="grammar-row"><span class="grammar-ar">كيشرق</span><span class="grammar-translit">kyyšraq</span><span class="grammar-fr">il brille (soleil)</span></div>
+      <div class="grammar-row"><span class="grammar-ar">كينزّل</span><span class="grammar-translit">kyynzzal</span><span class="grammar-fr">il fait descendre (la pluie)</span></div>
+      <div class="grammar-row"><span class="grammar-ar">كيعلّمنا</span><span class="grammar-translit">kyyʿallmna</span><span class="grammar-fr">il nous enseigne</span></div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">Préfixe نـ (n-) = je… / nous…</div>
+      <div class="grammar-row"><span class="grammar-ar">نتعلّمو</span><span class="grammar-translit">ntʿallmu</span><span class="grammar-fr">nous apprenons</span></div>
+      <div class="grammar-row"><span class="grammar-ar">نشوفو</span><span class="grammar-translit">nšûfu</span><span class="grammar-fr">nous voyons / regardons</span></div>
+      <div class="grammar-row"><span class="grammar-ar">نصلّيو</span><span class="grammar-translit">nṣllyu</span><span class="grammar-fr">nous prions</span></div>
+      <div class="grammar-row"><span class="grammar-ar">نقدرو</span><span class="grammar-translit">nqadru</span><span class="grammar-fr">nous pouvons</span></div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">غادي + verbe = futur proche</div>
+      <div class="grammar-row"><span class="grammar-ar">غادي يتحقّق</span><span class="grammar-translit">ɣâdi yytḥaqqaq</span><span class="grammar-fr">cela va se réaliser</span></div>
+      <div class="grammar-row"><span class="grammar-ar">غادي يعيشو</span><span class="grammar-translit">ɣâdi yʿîšu</span><span class="grammar-fr">ils vont vivre</span></div>
+      <div class="grammar-row"><span class="grammar-ar">غادي يبارك</span><span class="grammar-translit">ɣâdi ybârak</span><span class="grammar-fr">il va bénir</span></div>
+    </div>
+  </div>
+
+  <!-- MINISTRY DIALOGUES -->
+  <div class="pratique-section">
+    <div class="pratique-label">🤝 Dialogues du ministère</div>
+    <p style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:16px;">Phrases clés pour présenter cette brochure à un contact marocain :</p>
+
+    <div class="dialogue-card">
+      <div class="dialogue-situation">Situation 1 — Présenter la brochure</div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Toi ◈</div>
+        <div class="dialogue-ar">عندي شي واحد باغي نوريك إياه — هادي مجلّة بالدارجة على بركات الله.</div>
+        <div class="dialogue-fr">J'ai quelque chose à te montrer — c'est une revue en darija sur les bénédictions de Dieu.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Contact ◈</div>
+        <div class="dialogue-ar">واش فيها شي مفيد؟</div>
+        <div class="dialogue-fr">Est-ce qu'il y a quelque chose d'utile là-dedans ?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Toi ◈</div>
+        <div class="dialogue-ar">إيه بزّاف! كتكلّم على واش بغيتي تعيش فالسلام والسعادة للدوام — وكيفاش الله كيقدر يعطيك هادشي.</div>
+        <div class="dialogue-fr">Oui, beaucoup ! Elle parle de comment vivre dans la paix et le bonheur pour toujours — et comment Dieu peut te donner cela.</div>
+      </div>
+      <div class="dialogue-tip">💡 Mot-clé à retenir : <strong>«باغي نوريك إياه»</strong> = je veux te le montrer</div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dialogue-situation">Situation 2 — Parler du nom de Dieu</div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Contact ◈</div>
+        <div class="dialogue-ar">شحال من مرّة مدكور اسم الله فالكتاب المقدّس؟</div>
+        <div class="dialogue-fr">Combien de fois le nom de Dieu est-il mentionné dans la Bible ?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Toi ◈</div>
+        <div class="dialogue-ar">الإسم يهوه مدكور 7000 مرّة تقريبا. الله قال: «انا يهوه، هادي سميتي».</div>
+        <div class="dialogue-fr">Le nom Jéhovah est mentionné environ 7 000 fois. Dieu a dit : « Je suis Jéhovah, c'est ainsi qu'on m'appelle. »</div>
+      </div>
+      <div class="dialogue-tip">💡 Mot-clé à retenir : <strong>«هادي سميتي»</strong> = c'est ainsi qu'on m'appelle / c'est mon nom</div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dialogue-situation">Situation 3 — Aborder les bénédictions futures</div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Toi ◈</div>
+        <div class="dialogue-ar">واش كيجي فبالك شي نهار تعيش بلا مرض ولا موت؟</div>
+        <div class="dialogue-fr">Est-ce que tu imagines un jour vivre sans maladie ni mort ?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Contact ◈</div>
+        <div class="dialogue-ar">هادشي ما ممكنش...</div>
+        <div class="dialogue-fr">C'est impossible…</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dialogue-who">Toi ◈</div>
+        <div class="dialogue-ar">الكتاب المقدّس كيقول بللّي الله وعد بللّي غادي يتحيّد المرض والموت للدوام. شوف هاد الصفحة.</div>
+        <div class="dialogue-fr">La Bible dit que Dieu a promis que la maladie et la mort seront éliminées pour toujours. Regarde cette page.</div>
+      </div>
+      <div class="dialogue-tip">💡 Mot-clé à retenir : <strong>«كيجي فبالك»</strong> = est-ce que tu imagines / vient-il à ton esprit</div>
+    </div>
+  </div>
+
+  <!-- KEY EXPRESSIONS BANK -->
+  <div class="pratique-section">
+    <div class="pratique-label">🗝️ Banque d'expressions — brochure complète</div>
+    <div id="expr-container"></div>
+  </div>
+</div>
+
+<!-- ══════════ PANEL: B1 300 MOTS ══════════ -->
+<div id="panel-b1" class="panel">
+  <div class="ornament">❖ ✦ ❖</div>
+
+  <div class="b1-header">
+    <h2>300 كلمة للخدمة — المستوى B1</h2>
+    <p>Les 300 mots actifs pour atteindre le niveau B1 ministère en darija. Organisés par thème, du plus fréquent au plus avancé. Coche ceux que tu maîtrises.</p>
+    <div class="b1-stats">
+      <div class="b1-stat"><strong id="b1-known-count">0</strong>maîtrisés</div>
+      <div class="b1-stat"><strong>300</strong>total</div>
+      <div class="b1-stat"><strong id="b1-pct">0%</strong>accompli</div>
+    </div>
+  </div>
+
+  <div class="b1-progress">
+    <div class="b1-progress-bar"><div class="b1-progress-fill" id="b1-bar" style="width:0%"></div></div>
+    <div class="b1-progress-label">Progression B1</div>
+    <div class="b1-progress-count" id="b1-bar-label">0 / 300</div>
+  </div>
+
+  <div class="b1-filter-bar">
+    <input type="text" class="b1-search" id="b1-search" placeholder="🔍 Chercher un mot…" oninput="filterB1()">
+    <button class="b1-theme-btn active" onclick="filterB1Theme('all',this)">Tous</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('dieu',this)">🕌 Dieu</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('foi',this)">📖 Foi</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('vie',this)">🌱 Vie</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('action',this)">⚡ Verbes</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('relation',this)">🤝 Relations</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('temps',this)">⏳ Temps</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('question',this)">❓ Questions</button>
+    <button class="b1-theme-btn" onclick="filterB1Theme('connec',this)">🔗 Connecteurs</button>
+  </div>
+
+  <div id="b1-container"></div>
+</div>
+
+<!-- ══════════ PANEL: SRS MÉMORISATION ══════════ -->
+<div id="panel-srs" class="panel">
+  <div class="ornament">❖ ✦ ❖</div>
+
+  <!-- Stats row -->
+  <div class="srs-stats-row">
+    <div class="srs-stat-card">
+      <div class="srs-stat-n due" id="srs-due-count">0</div>
+      <div class="srs-stat-l">À réviser</div>
+    </div>
+    <div class="srs-stat-card">
+      <div class="srs-stat-n done" id="srs-done-count">0</div>
+      <div class="srs-stat-l">Révisés aujourd'hui</div>
+    </div>
+    <div class="srs-stat-card">
+      <div class="srs-stat-n streak" id="srs-streak">0🔥</div>
+      <div class="srs-stat-l">Jours consécutifs</div>
+    </div>
+  </div>
+
+  <!-- Session timer -->
+  <div class="session-bar">
+    <div class="timer-display" id="timer-display">00:00</div>
+    <div class="timer-btns">
+      <button class="timer-btn timer-start" id="timer-start-btn" onclick="timerStart()">▶ Démarrer</button>
+      <button class="timer-btn timer-stop" id="timer-stop-btn" onclick="timerStop()" style="display:none">⏸ Pause</button>
+      <button class="timer-btn timer-reset" onclick="timerReset()">↺</button>
+    </div>
+    <div class="session-today">
+      <strong id="today-min">0 min</strong>
+      aujourd'hui
+    </div>
+  </div>
+
+  <!-- Weekly streak calendar -->
+  <div class="streak-cal">
+    <h4>📅 Progression — 21 derniers jours</h4>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="streak-label" id="streak-label">—</div>
+  </div>
+
+  <!-- Mode selector -->
+  <div class="srs-mode-tabs">
+    <button class="srs-mode-btn active" id="mode-btn-flip" onclick="setSrsMode('flip',this)">
+      <span class="mb-icon">🃏</span>
+      <span class="mb-label">Retournement</span>
+    </button>
+    <button class="srs-mode-btn" id="mode-btn-recall" onclick="setSrsMode('recall',this)">
+      <span class="mb-icon">✍️</span>
+      <span class="mb-label">Rappel écrit</span>
+    </button>
+  </div>
+
+  <!-- Card area -->
+  <div class="srs-card-area" id="srs-card-area"></div>
+</div>
+
+<!-- ══════════ PANEL: GUIDE ══════════ -->
+<div id="panel-guide" class="panel">
+  <div class="ornament">❖ ✦ ❖</div>
+
+  <div class="guide-hero">
+    <h2>كيفاش تستخدم التطبيق</h2>
+    <p>Guide complet pour utiliser chaque onglet de l'app<br>«بركات دايمة» Darija.</p>
+  </div>
+
+  <!-- Tab overview -->
+  <div class="guide-tab-grid">
+    <div class="guide-tab-card" onclick="switchTabFromGuide('reader')">
+      <span class="guide-tab-icon">📖</span>
+      <div class="guide-tab-name">Lecteur</div>
+      <div class="guide-tab-desc">Brochure côte à côte darija ↔ français. 12 sections accordéon.</div>
+    </div>
+    <div class="guide-tab-card" onclick="switchTabFromGuide('cards')">
+      <span class="guide-tab-icon">🎴</span>
+      <div class="guide-tab-name">Flashcards</div>
+      <div class="guide-tab-desc">~60 cartes par catégorie. Retourne pour voir la traduction.</div>
+    </div>
+    <div class="guide-tab-card" onclick="switchTabFromGuide('quiz')">
+      <span class="guide-tab-icon">📝</span>
+      <div class="guide-tab-name">Quiz</div>
+      <div class="guide-tab-desc">30 questions mélangées. Explication après chaque réponse.</div>
+    </div>
+    <div class="guide-tab-card" onclick="switchTabFromGuide('pratique')">
+      <span class="guide-tab-icon">🗣️</span>
+      <div class="guide-tab-name">Pratique</div>
+      <div class="guide-tab-desc">Compléter les phrases, grammaire, dialogues du ministère.</div>
+    </div>
+    <div class="guide-tab-card" onclick="switchTabFromGuide('b1')">
+      <span class="guide-tab-icon">📚</span>
+      <div class="guide-tab-name">300 Mots</div>
+      <div class="guide-tab-desc">Vocabulaire B1 ministère complet. Coche ce que tu maîtrises.</div>
+    </div>
+    <div class="guide-tab-card" onclick="switchTabFromGuide('srs')">
+      <span class="guide-tab-icon">🧠</span>
+      <div class="guide-tab-name">SRS</div>
+      <div class="guide-tab-desc">Répétition espacée, rappel écrit, timer, streak calendrier.</div>
+    </div>
+  </div>
+
+  <!-- How to use each tab -->
+  <div class="guide-section">
+    <h3>📖 Comment utiliser le Lecteur</h3>
+    <div class="guide-step">
+      <div class="guide-step-n">1</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Appuie sur une section pour l'ouvrir</div>
+        <div class="guide-step-desc">Chaque titre est cliquable. Le texte s'affiche en deux colonnes : français à gauche, darija à droite.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">2</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Lis d'abord le darija — devine avant de regarder le français</div>
+        <div class="guide-step-desc">Cache mentalement la colonne française et essaie de comprendre le darija. C'est le mode lecture active.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">3</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Utilise le bouton 🔊 pour écouter</div>
+        <div class="guide-step-desc">Chaque section a un bouton audio. Écoute, puis répète à voix haute. Lis simultanément avec l'audio (shadowing).</div>
+      </div>
+    </div>
+    <div class="guide-tip"><strong>💡 Conseil :</strong> Commence par lire l'intro et la section 1. Fais une section par jour — c'est suffisant pour une séance de 15 min.</div>
+  </div>
+
+  <div class="guide-section">
+    <h3>🎴 Comment utiliser les Flashcards</h3>
+    <div class="guide-step">
+      <div class="guide-step-n">1</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Choisis une catégorie en haut</div>
+        <div class="guide-step-desc">Commence par «Thèmes principaux» puis «Verbes clés». Ne saute pas aux catégories avancées avant de maîtriser les bases.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">2</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Lis le darija à voix haute AVANT de retourner</div>
+        <div class="guide-step-desc">Prononce le mot, essaie de deviner le sens, puis retourne la carte. Ne retourne pas immédiatement — laisse ton cerveau travailler 3 secondes.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">3</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Utilise les boutons 🔊 sur chaque carte</div>
+        <div class="guide-step-desc">Le recto joue le mot darija. Le verso joue l'exemple en contexte. Répète après l'audio à chaque fois.</div>
+      </div>
+    </div>
+    <div class="guide-tip"><strong>💡 Conseil :</strong> Fais maximum 15 cartes par session. Qualité > quantité. Mieux vaut 10 cartes bien mémorisées que 30 parcourues rapidement.</div>
+  </div>
+
+  <div class="guide-section">
+    <h3>📝 Comment utiliser le Quiz</h3>
+    <div class="guide-step">
+      <div class="guide-step-n">1</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Lis la question jusqu'au bout avant de cliquer</div>
+        <div class="guide-step-desc">Certaines questions montrent le darija, d'autres le français. Prends 5 secondes pour réfléchir avant de choisir.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">2</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Lis TOUJOURS l'explication après chaque question</div>
+        <div class="guide-step-desc">Même si tu as bien répondu. L'explication ajoute du contexte — c'est là que la vraie mémorisation se fait.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">3</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Si tu fais moins de 70%, reviens aux Flashcards</div>
+        <div class="guide-step-desc">Le quiz mesure ta maîtrise. Un score faible = signal de revenir en arrière, pas de recommencer le quiz en boucle.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3>🧠 Comment utiliser le SRS</h3>
+    <div class="guide-step">
+      <div class="guide-step-n">1</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Lance toujours le chronomètre quand tu études</div>
+        <div class="guide-step-desc">Appuie sur ▶ Démarrer. Le timer suit ton temps et marque le jour comme «étudié» sur le calendrier.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">2</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Mode Retournement — chaque jour, révise les mots «dus»</div>
+        <div class="guide-step-desc">Tu vois le français → tu mémorises → tu retournes. Note honnêtement : Oublié / Difficile / Bien / Facile. L'algorithme SM-2 planifie la prochaine révision automatiquement.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">3</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Mode Rappel écrit — niveau supérieur</div>
+        <div class="guide-step-desc">Tu vois le français → tu <em>tapes</em> le mot en darija. L'app vérifie automatiquement. Utilise ce mode quand tu as déjà vu chaque mot 3 fois en retournement.</div>
+      </div>
+    </div>
+    <div class="guide-tip"><strong>💡 Règle d'or :</strong> <strong>«Oublié»</strong> = le mot revient aujourd'hui. <strong>«Facile»</strong> = le mot revient dans ~30 jours. Sois honnête avec toi-même — tricher ne sert qu'à toi.</div>
+  </div>
+
+  <div class="guide-section">
+    <h3>📚 Comment utiliser les 300 Mots</h3>
+    <div class="guide-step">
+      <div class="guide-step-n">1</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Filtre par thème selon ce que tu veux pratiquer</div>
+        <div class="guide-step-desc">Avant le service du samedi → filtre «Verbes» + «Questions». Pour une étude biblique → filtre «Foi» + «Dieu».</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">2</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Coche chaque mot que tu peux utiliser spontanément</div>
+        <div class="guide-step-desc">Pas «je le reconnais» — mais «je peux l'utiliser dans une phrase sans aide». La progression B1 mesure la maîtrise active, pas passive.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">3</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Clique sur un mot pour voir l'exemple en contexte</div>
+        <div class="guide-step-desc">Chaque mot s'ouvre avec une phrase complète en darija. Lis-la à voix haute et écoute-la avec le bouton 🔊.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly schedule -->
+  <div class="guide-section">
+    <h3>📅 Planning hebdomadaire suggéré</h3>
+    <div class="guide-schedule">
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Lun</div>
+        <div class="guide-sched-tasks">🧠 SRS (10 min) · 🎴 Flashcards nouvelles cartes (10 min)</div>
+      </div>
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Mar</div>
+        <div class="guide-sched-tasks">🧠 SRS (10 min) · 📖 Lecteur — 1 section (10 min)</div>
+      </div>
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Mer</div>
+        <div class="guide-sched-tasks">🧠 SRS (10 min) · 🗣️ Pratique — dialogues (10 min)</div>
+      </div>
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Jeu</div>
+        <div class="guide-sched-tasks">🧠 SRS (10 min) · 📝 Quiz (10 min)</div>
+      </div>
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Ven</div>
+        <div class="guide-sched-tasks">🧠 SRS (10 min) · 📚 300 Mots — cocher nouveaux (10 min)</div>
+      </div>
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Sam</div>
+        <div class="guide-sched-tasks">⚡ Avant service : 🗣️ Dialogues ministère (5 min) · Révision rapide des questions-clés</div>
+      </div>
+      <div class="guide-sched-row">
+        <div class="guide-sched-day">Dim</div>
+        <div class="guide-sched-tasks">🧠 SRS uniquement (10 min) · Repos — laisse le cerveau consolider</div>
+      </div>
+    </div>
+    <div class="guide-tip"><strong>💡 Minimum viable :</strong> Si tu n'as que 10 minutes, fais juste le SRS. C'est l'onglet le plus important pour la rétention à long terme.</div>
+  </div>
+
+  <!-- Audio note -->
+  <div class="guide-section">
+    <h3>🔊 Comment fonctionne l'audio</h3>
+    <div class="guide-step">
+      <div class="guide-step-n">🔊</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Synthèse vocale arabe intégrée (Web Speech API)</div>
+        <div class="guide-step-desc">Chaque bouton 🔊 lit le texte darija avec une voix arabe native de ton appareil. Sur iPhone/iPad, la voix arabe est généralement Maged ou Laila — excellent accent pour le ministère.</div>
+      </div>
+    </div>
+    <div class="guide-step">
+      <div class="guide-step-n">💡</div>
+      <div class="guide-step-body">
+        <div class="guide-step-title">Répète après chaque lecture — la technique du shadowing</div>
+        <div class="guide-step-desc">Appuie sur 🔊 → écoute → répète immédiatement à voix haute. Fais ça 3 fois. C'est la technique la plus efficace pour l'intonation naturelle.</div>
+      </div>
+    </div>
+    <div class="guide-tip"><strong>⚠️ Note :</strong> L'audio nécessite une connexion internet au premier chargement sur certains appareils. Si pas de son, vérifie que ton volume est activé et que Safari n'est pas en mode silencieux.</div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════
+//  DATA — FILL IN THE BLANK
+// ═══════════════════════════════════════
+
+const FILL_EXERCISES = [
+  {
+    parts: ["الله كيحبّنا وهو اللّي خلق ", " وجعلها زوينة."],
+    answer: "الارض",
+    options: ["الارض", "السماء", "الشمس", "المطر"],
+    fr: "Dieu qui nous aime a créé ___ et l'a rendue belle.",
+  },
+  {
+    parts: ["الله ", " بالشمس على كلّ الناس."],
+    answer: "كيشرق",
+    options: ["كيشرق", "كينزّل", "كيرزق", "كيبارك"],
+    fr: "Dieu ___ le soleil sur tous les gens.",
+  },
+  {
+    parts: ["الكتاب المقدّس مترجم بكتر من ", " لغة."],
+    answer: "3000",
+    options: ["3000", "500", "7000", "1000"],
+    fr: "La Bible est traduite en plus de ___ langues.",
+  },
+  {
+    parts: ["", " كلام الله «يبقى للدوام»."],
+    answer: "النبي إشعياء",
+    options: ["النبي إشعياء", "النبي موسى", "النبي إبراهيم", "النبي داود"],
+    fr: "___ a annoncé que la parole de Dieu « demeure pour toujours ».",
+  },
+  {
+    parts: ["ربّي كيرزق ", " واللباس."],
+    answer: "بالماكلة",
+    options: ["بالماكلة", "بالصلاة", "بالبركة", "بالسلام"],
+    fr: "Notre Seigneur nous pourvoit ___ et en vêtements.",
+  },
+  {
+    parts: ["الإسم يهوه مدكور ", " مرّة فالكتاب المقدّس."],
+    answer: "7000",
+    options: ["7000", "3000", "500", "1000"],
+    fr: "Le nom Jéhovah est mentionné ___ fois dans la Bible.",
+  },
+  {
+    parts: ["النبي إبراهيم: «بيك تكون ", " لكلّ شعوب الارض.»"],
+    answer: "البركة",
+    options: ["البركة", "الرحمة", "السلام", "الصلاة"],
+    fr: "Le prophète Abraham : « Par toi seront ___ toutes les familles de la terre. »",
+  },
+  {
+    parts: ["النبي موسى طلب: «علّمني ", " باش نعرفك.»"],
+    answer: "طرقانك",
+    options: ["طرقانك", "كتابك", "بركاتك", "اسمك"],
+    fr: "Le prophète Moïse a demandé : « Enseigne-moi ___ pour que je te connaisse. »",
+  },
+  {
+    parts: ["", " فالصلاة باش يرضي عليك الله."],
+    answer: "داوم",
+    options: ["داوم", "اقرا", "شوف", "تعلّم"],
+    fr: "___ dans la prière pour que Dieu soit satisfait de toi.",
+  },
+  {
+    parts: ["المحبّة صبّارة ولطيفة و", " ما كتحسدش."],
+    answer: "المحبّة",
+    options: ["المحبّة", "الصلاة", "البركة", "الإيمان"],
+    fr: "L'amour est patient et doux, et ___ ne jalouse pas.",
+  },
+];
+
+// ═══════════════════════════════════════
+//  DATA — EXPRESSIONS BANK
+// ═══════════════════════════════════════
+
+const EXPRESSIONS = [
+  { ar: "واش بغيتي تعيش فالسلام؟", translit: "wâš bɣîti tʿîš f-s-salâm?", fr: "Est-ce que tu voudrais vivre dans la paix ?" },
+  { ar: "هادشي غادي يتحقّق بلا شكّ", translit: "hâdši ɣâdi yytḥaqqaq bla šakk", fr: "Cela va certainement se réaliser" },
+  { ar: "الله كيحبّ البشر بزّاف", translit: "llâh kyyḥabb l-bšar bzzâf", fr: "Dieu aime beaucoup les hommes" },
+  { ar: "كيجي فبالك شي نهار…؟", translit: "kyyji f-bâlak ši nhar…?", fr: "Est-ce que tu imagines un jour… ?" },
+  { ar: "شوف اش كيقول الكتاب المقدّس", translit: "šûf âš kyyqûl l-ktâb l-muqaddas", fr: "Regarde ce que dit la Bible" },
+  { ar: "الله وعد بللّي…", translit: "llâh wʿad b-lli…", fr: "Dieu a promis que…" },
+  { ar: "إيوا واخا هاكا…", translit: "îwa wâxa hâka…", fr: "Et pourtant… / Malgré cela…" },
+  { ar: "يمكن ليك تتصوّر…؟", translit: "ymkn lîk ttsawwar…?", fr: "Peux-tu imaginer… ?" },
+  { ar: "ما كيتبدّلش", translit: "mâ kyyytbaddaš", fr: "Cela ne change pas" },
+  { ar: "فكلّ امّة وقبيلة ولغة", translit: "f-kull umma w-qabîla w-luɣa", fr: "Dans toute nation, tribu et langue" },
+  { ar: "الله القادر على كلّشي", translit: "llâh l-qâdir ʿla kullši", fr: "Dieu qui peut tout faire" },
+  { ar: "نتّقو الوصيّات ديال ربّي", translit: "nttaqqaw l-waṣiyyât d-rabbi", fr: "Nous suivons les instructions de notre Seigneur" },
+  { ar: "صلّي بتواضع ومن كلّ قلبك", translit: "ṣalli b-tawâḍuʿ u-mn kull qalbak", fr: "Prie avec humilité et de tout ton cœur" },
+  { ar: "خصّنا نبيّنو المحبّة للخرين", translit: "xaṣṣna nbiyynû l-maḥabba l-l-xrîn", fr: "Nous devons montrer l'amour aux autres" },
+  { ar: "اللّي يحنّ على المسكين", translit: "lli yḥann ʿla l-mskîn", fr: "Celui qui a pitié des pauvres" },
+];
+
+// ═══════════════════════════════════════
+//  DATA — EXTRA FLASHCARD CATEGORIES
+// ═══════════════════════════════════════
+
+const EXTRA_CARDS = {
+  "Phrases complètes": [
+    { ar:"هادشي غادي يتحقّق", translit:"hâdši ɣâdi yytḥaqqaq", fr:"Cela va se réaliser", exAr:"وعد الله هادشي غادي يتحقّق بلا شكّ", exFr:"La promesse de Dieu va certainement se réaliser" },
+    { ar:"ما كيتبدّلش", translit:"mâ kyyytbaddaš", fr:"Cela ne change pas", exAr:"كلام الله ما كيتبدّلش", exFr:"La parole de Dieu ne change pas" },
+    { ar:"واخا هاكا", translit:"wâxa hâka", fr:"Pourtant / Malgré cela", exAr:"واخا هاكا الله كيرزقهم", exFr:"Pourtant Dieu les nourrit" },
+    { ar:"إيوا", translit:"îwa", fr:"Donc / Eh bien / Alors", exAr:"إيوا فين تلقى هاد الوعود؟", exFr:"Alors où trouver ces promesses ?" },
+    { ar:"بلا شكّ", translit:"bla šakk", fr:"Sans aucun doute / Certainement", exAr:"بلا شكّ هادشي غادي يتحقّق", exFr:"Sans aucun doute cela va se réaliser" },
+    { ar:"كيجي فبالك", translit:"kyyji f-bâlak", fr:"Est-ce que tu imagines / Vient-il à l'esprit", exAr:"كيجي فبالك شي نهار تعيش بلا مرض؟", exFr:"Imagines-tu un jour vivre sans maladie ?" },
+  ],
+  "Questions à poser": [
+    { ar:"واش بغيتي…؟", translit:"wâš bɣîti…?", fr:"Est-ce que tu voudrais… ?", exAr:"واش بغيتي تعيش فالسلام؟", exFr:"Est-ce que tu voudrais vivre dans la paix ?" },
+    { ar:"واش تمنّيتي…؟", translit:"wâš tmnnîti…?", fr:"Est-ce que tu espères… ?", exAr:"واش تمنّيتي يتحيّد المرض؟", exFr:"Est-ce que tu espères que la maladie disparaîtra ?" },
+    { ar:"فين تلقى…؟", translit:"fîn tlqa…?", fr:"Où trouver… ?", exAr:"فين تلقى هاد الوعود؟", exFr:"Où trouver ces promesses ?" },
+    { ar:"كيفاش…؟", translit:"kîfâš…?", fr:"Comment… ?", exAr:"كيفاش نتعلّمو من الانبياء؟", exFr:"Comment apprenons-nous des prophètes ?" },
+    { ar:"شحال…؟", translit:"šḥâl…?", fr:"Combien… ?", exAr:"شحال الله كيحبّ البشر؟", exFr:"Combien Dieu aime-t-il les hommes ?" },
+    { ar:"واش كيجي فبالك…؟", translit:"wâš kyyji f-bâlak…?", fr:"Est-ce que tu imagines… ?", exAr:"واش كيجي فبالك شي نهار تعيش بلا موت؟", exFr:"Est-ce que tu imagines un jour vivre sans mort ?" },
+  ],
+  "Prophètes & Versets": [
+    { ar:"النبي إبراهيم", translit:"n-nbi Ibrâhîm", fr:"Le prophète Abraham", exAr:"الله وعد النبي إبراهيم بالبركة", exFr:"Dieu a promis la bénédiction au prophète Abraham" },
+    { ar:"النبي موسى", translit:"n-nbi Mûsâ", fr:"Le prophète Moïse", exAr:"النبي موسى طلب من الله باش يعلّمو طرقانو", exFr:"Le prophète Moïse a demandé à Dieu de lui enseigner ses voies" },
+    { ar:"النبي عيسى", translit:"n-nbi ʿÎsâ", fr:"Le prophète Jésus", exAr:"النبي عيسى شفى المرضى وحيا الموتى", exFr:"Le prophète Jésus a guéri les malades et ressuscité les morts" },
+    { ar:"تكوين 3:12", translit:"Tkwîn 3:12", fr:"Genèse 12:3", exAr:"«بيك تكون البركة لكلّ شعوب الارض»", exFr:"« Par toi seront bénies toutes les familles de la terre »" },
+    { ar:"خروج 6:34", translit:"Xrûj 34:6", fr:"Exode 34:6", exAr:"«إله الرحمة والمحبّة»", exFr:"« Un Dieu de miséricorde et d'amour »" },
+    { ar:"يوحنّا 3:17", translit:"Yûḥannâ 17:3", fr:"Jean 17:3", exAr:"«هادا ما كتعني الحياة الدايمة»", exFr:"« Voici ce que signifie la vie éternelle »" },
+  ]
+};
+
+// ═══════════════════════════════════════
+//  DATA — EXTRA QUIZ QUESTIONS
+// ═══════════════════════════════════════
+
+const EXTRA_QUIZ = [
+  { type:"vocab", q_fr:"Que signifie l'expression :", q_ar:"كيجي فبالك", opts:["Viens avec moi","Vient-il à ton esprit / Imagines-tu","Prends soin de toi","Je pense à toi"], ans:1, exp:"«كيجي فبالك» = vient-il à ton esprit, est-ce que tu imagines. Très utile au ministère pour introduire un sujet." },
+  { type:"phrase", q_fr:"Complète : «الله وعد بللّي غادي يتحيّد المرض و___»", q_ar:"", opts:["الفقر","الهمّ","الموت","العداوة"], ans:2, exp:"La brochure dit que Dieu a promis l'élimination de la maladie et de la mort : «غادي يتحيّد المرض والموت للدوام»." },
+  { type:"vocab", q_fr:"Que signifie «بلا شكّ» ?", q_ar:"", opts:["Peut-être","Jamais","Sans aucun doute","Si seulement"], ans:2, exp:"«بلا شكّ» (bla šakk) = sans aucun doute, certainement. Ex : «بلا شكّ هادشي غادي يتحقّق»." },
+  { type:"content", q_fr:"Que dit la brochure sur les Manuscrits de la mer Morte ?", q_ar:"", opts:["Ils ont été brûlés","Ils datent d'environ 2 000 ans et confirment que la Bible n'a pas changé","Ils sont écrits en darija","Ils contiennent des prophéties inédites"], ans:1, exp:"Les Manuscrits de la mer Morte, vieux d'environ 2 000 ans, ont été comparés avec la Bible actuelle et confirment sa fidélité." },
+  { type:"phrase", q_fr:"Traduis ce verset :", q_ar:"«شوفو مزيان طيور السما: ما كيزرعو ما كيحصدو ما كيجمعو فالخزين»", opts:["Regardez les fleurs qui ne travaillent pas","Observez bien les oiseaux du ciel : ils ne sèment pas, ne moissonnent pas, n'amassent pas dans des greniers","Les oiseaux sont une bénédiction de Dieu","Apprenez des oiseaux à voler vers le ciel"], ans:1, exp:"Matthieu 6:26 en darija marocaine. Verbe clé : «شوفو مزيان» = regardez bien ; «ما كيزرعو» = ils ne sèment pas." },
+  { type:"vocab", q_fr:"Comment dit-on «pourtant / malgré cela» en darija ?", q_ar:"", opts:["بزّاف","واخا هاكا","غادي","إيوا"], ans:1, exp:"«واخا هاكا» (wâxa hâka) = pourtant, malgré cela. Ex : «واخا هاكا الله كيرزقهم» — Pourtant Dieu les nourrit." },
+  { type:"content", q_fr:"Selon la brochure, quel prophète a nourri des milliers de personnes de façon miraculeuse ?", q_ar:"", opts:["Ibrahim","Moussa","Jésus","David"], ans:2, exp:"Jésus a nourri des milliers de personnes : «النبي عيسى وكّل الناس الجيعانين» (Matthieu 14:21 ; 15:32-38)." },
+  { type:"phrase", q_fr:"Traduis :", q_ar:"واش كيجي فبالك شي نهار تعيش بلا مرض ولا موت؟", opts:["Quand as-tu arrêté de croire en Dieu ?","Est-ce que tu imagines un jour vivre sans maladie ni mort ?","Comment peut-on vivre sans problèmes ?","Penses-tu que la maladie disparaîtra ?"], ans:1, exp:"Question d'ouverture au ministère : «واش كيجي فبالك شي نهار تعيش بلا مرض ولا موت؟» = Est-ce que tu imagines un jour vivre sans maladie ni mort ?" },
+  { type:"vocab", q_fr:"Que signifie «خصّنا» ?", q_ar:"", opts:["Nous avons","Nous devons","Nous voulons","Nous sommes"], ans:1, exp:"«خصّنا» (xaṣṣna) = nous devons, il nous faut. Ex : «خصّنا نبيّنو المحبّة للخرين» — Nous devons montrer l'amour aux autres." },
+  { type:"content", q_fr:"Selon la brochure, quelle est la première façon de bénéficier des bénédictions de Dieu ?", q_ar:"", opts:["Faire la prière 5 fois par jour","Lire la Bible chaque matin","Obéir à Dieu qui nous donne la sagesse","Aider les pauvres immédiatement"], ans:2, exp:"La brochure dit : «ملّي نطيعو الله توّلي عندنا الحكمة» — en obéissant à Dieu, nous obtenons la sagesse (Ésaïe 48:17)." },
+];
+
+// ═══════════════════════════════════════
+//  FILL IN THE BLANK LOGIC
+// ═══════════════════════════════════════
+
+function buildFillExercises() {
+  const c = document.getElementById('fill-container');
+  FILL_EXERCISES.forEach((ex, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid var(--border)';
+    if (i === FILL_EXERCISES.length - 1) div.style.borderBottom = 'none';
+
+    const sentence = ex.parts[0] + `<span class="blank" id="blank-${i}" data-idx="${i}">?</span>` + (ex.parts[1] || '');
+    const optHtml = ex.options.map((opt,j) =>
+      `<button class="fill-opt" id="fo-${i}-${j}" onclick="checkFill(${i},'${opt}')">${opt}</button>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="fill-sentence">${sentence}</div>
+      <div class="fill-fr">${ex.fr}</div>
+      <div class="fill-options">${optHtml}</div>
+      <div class="fill-result" id="fr-${i}"></div>
+      <button class="btn-reveal" onclick="revealFill(${i})">Voir la réponse 👁</button>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function checkFill(idx, chosen) {
+  const ex = FILL_EXERCISES[idx];
+  const blank = document.getElementById('blank-' + idx);
+  const result = document.getElementById('fr-' + idx);
+  const optBtns = document.querySelectorAll(`[id^="fo-${idx}-"]`);
+
+  optBtns.forEach(b => { b.classList.remove('correct-anim','wrong-anim'); });
+
+  if (chosen === ex.answer) {
+    blank.textContent = chosen;
+    blank.classList.add('revealed');
+    result.textContent = '✓ صحيح! Correct !';
+    result.className = 'fill-result ok';
+    optBtns.forEach(b => { if (b.textContent === chosen) b.classList.add('correct-anim','used'); else b.classList.add('used'); });
+  } else {
+    result.textContent = '✗ ما صحيحش، زيد حاول. Essaie encore…';
+    result.className = 'fill-result ko';
+    optBtns.forEach(b => { if (b.textContent === chosen) b.classList.add('wrong-anim'); });
+    setTimeout(() => { optBtns.forEach(b => b.classList.remove('wrong-anim')); }, 400);
+  }
+}
+
+function revealFill(idx) {
+  const ex = FILL_EXERCISES[idx];
+  const blank = document.getElementById('blank-' + idx);
+  blank.textContent = ex.answer;
+  blank.classList.add('revealed');
+  document.getElementById('fr-' + idx).textContent = '👁 Réponse : ' + ex.answer;
+  document.getElementById('fr-' + idx).className = 'fill-result';
+  document.querySelectorAll(`[id^="fo-${idx}-"]`).forEach(b => b.classList.add('used'));
+}
+
+// ═══════════════════════════════════════
+//  EXPRESSIONS BANK
+// ═══════════════════════════════════════
+
+function buildExpressions() {
+  const c = document.getElementById('expr-container');
+  EXPRESSIONS.forEach(ex => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;';
+    div.innerHTML = `
+      <div style="font-family:'Amiri',serif;font-size:1.2rem;direction:rtl;color:var(--teal);margin-bottom:4px;">${ex.ar}</div>
+      <div style="font-size:0.72rem;color:var(--gold);font-style:italic;margin-bottom:3px;">${ex.translit}</div>
+      <div style="font-size:0.82rem;color:var(--ink-soft);">${ex.fr}</div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+
+const SECTIONS = [
+  {
+    num: "intro",
+    titleFr: "Introduction — Quel monde veux-tu ?",
+    titleAr: "تمتّع بالبركات الدايمة من الله اللّي كيحبّنا",
+    fr: `<p>Tu voudrais vivre dans un monde uni, sans guerre ni violence ? Et peut-être espères-tu qu'un jour la maladie, la souffrance et la mort disparaîtront ? Tu aimerais trouver la paix intérieure et vivre dans un endroit épargné par les catastrophes naturelles.</p>
+    <div class="key-phrase">Ces pages vont t'encourager à réfléchir à ces questions importantes.</div>`,
+    ar: `<p>واش بغيتي تعيش فالوحدة وفعالم بلا حرب ولا عنف؟ ولّا تمنّيتي يتحيّد المرض والعداب والموت؟</p>
+    <p>ويمكن ترجّيتي ترتاح من الهمّ والمشاكل، وتعيش فشي بلاصة ما مخزّباش بالكوارت الطبيعية.</p>
+    <div class="key-phrase ar">الصفحات اللّي جاية، كنشجّعوك باش تخمّم فهاد النقط</div>`
+  },
+  {
+    num: "1",
+    titleFr: "Dieu nous aime et nous a créés",
+    titleAr: "الله كيحبّنا وهو اللّي خلقنا",
+    fr: `<p>Dieu qui nous aime a créé la terre et l'a rendue magnifique. Il a promis aux hommes qu'un jour ils vivront dans la paix et le bonheur pour toujours. Sans aucun doute, cela va se réaliser.</p>
+    <p>Ces pages vont nous encourager à réfléchir à :</p>
+    <div class="key-phrase">– Comment Dieu aime-t-il les gens ?<br>– Comment les prophètes ont-ils parlé des bénédictions promises par Dieu ?<br>– Qu'est-ce que Dieu nous a enseigné ?</div>`,
+    ar: `<p>الله كيحبّنا وهو اللّي خلق الارض. وعد البشر بللّي غادي يعيشو شي نهار فالسلام والسعادة للدوام. وبلا شكّ هادشي غادي يتحقّق.</p>
+    <div class="key-phrase ar">شحال الله كيحبّ البشر.<br>كيفاش تكلّمو الانبياء على البركات اللّي وعد بيها الله.<br>اش كيعلّمنا الله فكلامو.</div>`
+  },
+  {
+    num: "2",
+    titleFr: "Dieu — Comme le soleil qui brille",
+    titleAr: "الله اللّي خلقنا هو اللّي كيشرق بالشمس",
+    fr: `<p>Imagine la vie sur terre sans soleil ? Le soleil donne la force aux arbres pour produire des feuilles, des fleurs et des fruits. Il aspire l'eau par les racines des arbres dans le sol, pour qu'elle monte jusqu'aux feuilles et s'évapore.</p>
+    <div class="key-phrase">Dieu envoie la pluie et fait briller le soleil sur <em>tous</em> les hommes — qu'ils le servent ou non.</div>
+    <span class="verse-ref">— Matthieu 5:45</span>`,
+    ar: `<p>واش يمكن ليك تتصوّر الحياة على الارض بلا شمس؟ الشمس هي اللّي كتعطي القوّة للشجر باش يكون عندهم الوراق والورد والفواكه.</p>
+    <div class="key-phrase ar">ربّي كيشرق بالشمس و«كينزّل الشتا».</div>
+    <span class="verse-ref">— متّى 45:5</span>`
+  },
+  {
+    num: "3",
+    titleFr: "Dieu nous nourrit et nous habille",
+    titleAr: "الله اللّي خلقنا كيرزقنا بالماكلة واللباس",
+    fr: `<p>Beaucoup de parents s'inquiètent de ne pas pouvoir nourrir et habiller leur famille. Voici ce que dit la Bible : <em>« Regardez les oiseaux du ciel : ils ne sèment pas, ne moissonnent pas, n'amassent pas dans des greniers, et pourtant votre Père céleste les nourrit. »</em></p>
+    <div class="key-phrase">Apprenez des fleurs et des oiseaux, comment ils ne se fatiguent pas et ne filent pas, et pourtant Dieu les habille mieux que toute la richesse du monde.</div>
+    <span class="verse-ref">— Matthieu 6:26, 28-30</span>`,
+    ar: `<p>بزّاف دالوالدين فيهم الهمّ، صعيب عليهم يوفّرو لعائلتهم الماكلة واللباس. شوف اش كيقُول الكتاب المقدّس: «شوفو مزيان طيور السما: ما كيزرعو ما كيحصدو ما كيجمعو فالخزين. إيوا واخا هاكا بّاكم كيوكّلهم.»</p>
+    <div class="key-phrase ar">«تعلّمو درس من الورد الفدّان، كيفاش كيكبر بلا ما يتعّب ولا يغزل. ولكن نقُول ليكم حتّى [الملك] سليمان فالعزّ ديالو عمّرو ما لبس بحال شي واحد منهم.»</div>
+    <span class="verse-ref">— متّى 6:26، 28-30</span>`
+  },
+  {
+    num: "4",
+    titleFr: "La Parole de Dieu — Accessible à tous",
+    titleAr: "كلام الله: كلّنا نقدرو نقراوه",
+    fr: `<p>Dès le début de l'histoire humaine, Dieu a communiqué avec les hommes par les anges et les prophètes. Sa Parole est un message écrit qui contient les promesses concernant l'avenir. Où trouver aujourd'hui ces promesses ?</p>
+    <p>La Parole de Dieu, c'est la Bible. Aujourd'hui, la Bible est traduite en plus de 3 000 langues, ce qui signifie que l'on peut trouver la Bible dans sa langue maternelle.</p>
+    <div class="key-phrase">Comme un directeur utilise un secrétaire pour écrire une lettre, Dieu est l'auteur de la Bible et il a utilisé des hommes pour la rédiger.</div>`,
+    ar: `<p>من اوّل تاريخ الإنسان، وصّل الله كلامو للبشر بالملائكة والانبياء. وبغى كلامو يكون مكتوب وحتّى المستقبل ديالك متعلّق بالوعود ديال الله. إيوا، فين تلقى هاد الوعود؟</p>
+    <p>كلام الله نلقاوه فالكتاب المقدّس. اليوم، «كلّ امّة وقبيلة ولغة» تقدر تسمع وتقرا «خبار الخير الدايمة» ديال الله. بفضل بركة الله، الكتاب المقدّس كلّو وغير واحد الطرف منّو مترجم بكتر من 3000 لغة.</p>
+    <div class="key-phrase ar">كيما كيستخدم مدير السكرتير ديالو باش يكتب رسالة، هاكا الله ستخدم رجال متاقيين باش يكتبو الكتاب المقدّس.</div>`
+  },
+  {
+    num: "5",
+    titleFr: "La Parole de Dieu n'a pas changé",
+    titleAr: "واش كلام الله تغيّر؟",
+    fr: `<p>Certaines personnes se demandent si la Bible a été modifiée. En 1947, des bergers ont trouvé des manuscrits très anciens dans des grottes de la mer Morte. Ces textes, vieux de 2 000 ans, renfermaient des portions du livre saint. Des savants ont comparé ces anciens textes avec les textes actuels — les résultats prouvaient que Dieu a protégé sa parole au fil du temps.</p>
+    <div class="key-phrase"><strong>Nous pouvons être convaincus que la Parole de Dieu est fidèle, car la Bible est bien présente dans les Manuscrits de la mer Morte.</strong></div>`,
+    ar: `<p>بعض الناس كيتساءلو واش كلام الله تغيّر اوّلا. النبي إشعياء علن بللّي كلام الله «يبقى للدوام». كيفاش نكونو متأكّدين بللّي الله حافض على الوعود اللّي فكلامو؟</p>
+    <p>الله عندو القدرة باش يحمي كلامو وكيبعد الرجال اللّي كانو كينقلو الكتاب المقدّس وكيحسبو بالتدقيق كلّ حرف موجود فيه.</p>
+    <div class="key-phrase ar">واليوم كيفاش نكونو متأكّدين بللّي كلام الله موجود فالكتاب المقدّس؟</div>
+    <span class="verse-ref">— إشعياء 8:40</span>`
+  },
+  {
+    num: "6",
+    titleFr: "Ce que nous enseignent les prophètes",
+    titleAr: "اش كيعلّمونا الانبياء على الله",
+    fr: `<p>Autrefois, Dieu donnait sa Parole aux prophètes pour la transmettre aux hommes. Nous allons voir ce que nous enseignent trois prophètes.</p>
+    <p><strong>Le prophète Ibrahim :</strong> Dieu ne fait pas de différence entre les gens et veut les bénir complètement. Il a promis à Ibrahim : <em>« Par toi seront bénies toutes les familles de la terre. »</em></p>
+    <p><strong>Le prophète Moussa :</strong> Dieu est miséricordieux et récompense chaque effort pour le connaître. Moïse a prié Dieu et il a répondu : <em>« Je suis un Dieu de miséricorde et de grâce. »</em></p>
+    <span class="verse-ref">— Genèse 12:3 · Exode 6:34, 7</span>`,
+    ar: `<p>فالزمان القديم، عطى الله كلامو للانبياء باش يوصّلوه للبشر. ونشوفو دابا اش كيعلّمونا ثلاثة دالانبياء.</p>
+    <p><strong>النبي إبراهيم:</strong> الله ما كيديرش الفرق بين الناس وهو باغي يباركهم كاملين. ربّي وعد النبي إبراهيم وڤال ليه: «بيك تكون البركة لكلّ شعوب الارض.»</p>
+    <p><strong>النبي موسى:</strong> الله رحيم وكيبارك كلّ اللّي كيدير جهدو باش يتعرّف عليه. النبي موسى صلّى لله وطلب: «علّمني طرقانك باش نعرفك وباش تبقى راضي عليّ دايما.»</p>
+    <span class="verse-ref">— تكوين 3:12 · خروج 34:6، 7</span>`
+  },
+  {
+    num: "7",
+    titleFr: "Le prophète Jésus",
+    titleAr: "النبي عيسى",
+    fr: `<p>On peut mieux s'approcher de Dieu grâce au prophète Jésus. Dieu a donné à Jésus le pouvoir d'accomplir de nombreux miracles : il guérissait les aveugles, les sourds et les boiteux, et même ressuscitait les morts. Ces miracles nous montrent ce que Dieu fera bientôt pour tous.</p>
+    <p>Jésus était doux, affectueux et humble. Il accueillait tout le monde — les hommes, les femmes, les familles, les petits, les grands. Il nous a enseigné comment avoir des relations excellentes avec les autres.</p>
+    <div class="key-phrase">Jésus dit : <em>« Voici ce que signifie la vie éternelle : qu'ils te connaissent, toi le seul vrai Dieu, et celui que tu as envoyé, Jésus le Messie. »</em></div>
+    <span class="verse-ref">— Jean 17:3</span>`,
+    ar: `<p>يمكننا نتمتّعو بالبركات الدايمة من الله إلا عرفنا النبي عيسى وكلّ ما دار وعلّم.</p>
+    <p>فكلام الله نقدرو نتعلّمو بزّاف دالحوايج على النبي عيسى وحياتو وكلّ ما علّم. عطى الله للنبي عيسى القدرة باش يدير عجائب كتيرة. متلا شفى العمومي، والصمّ، والعرج. وزايدون حيا الموتى.</p>
+    <div class="key-phrase ar">هاد البركات اللّي نتصوّرو القريب. وفسّر لينا النبي عيسى اش خصّنا نتمتّعو بكلّ واحد منها: «هادا ما كتعني الحياة الدايمة: نتا الإله الحقيقي الواحد، وعلى هاداك اللّي صيفطيه، عيسى المسيح.»</div>
+    <span class="verse-ref">— يوحنّا 3:17</span>`
+  },
+  {
+    num: "8",
+    titleFr: "Prie continuellement — Pour plaire à Dieu",
+    titleAr: "داوم فالصلاة باش يرضي عليك الله",
+    fr: `<p>Dieu a donné aux hommes quelque chose d'unique : la prière. Elle nous permet de communiquer avec lui. Il entend nos pensées et nos sentiments. David le prophète disait : <em>« Tu exauces la prière, ô toi qui entends. »</em></p>
+    <p><strong>Utilise le nom de Dieu pour prier :</strong> Dieu n'a qu'un seul nom propre. Il dit : <em>« Je suis Yahweh, c'est ainsi qu'on m'appelle. »</em> La Bible contient le nom Yahweh (يهوه) environ 7 000 fois. Les prophètes priaient au nom de Yahweh.</p>
+    <span class="verse-ref">— Psaume 65:2 · Ésaïe 42:8</span>`,
+    ar: `<p>الله عطى للبشر واحد الهدية اللّي ما كايناش: عطانا الإمكانية ديال التواصل معاه بالصلاة. النبي داود صلّى هاكا: «يا سامع الصلاة، غيجيو ليك ناس من كلّ امّة.»</p>
+    <p><strong>ستعمل الإسم ديال الله ملّي كتصلّي ليه.</strong> الله عندو بزّاف دالالقاب. واخا هاكا عندو غير إسم واحد. كيڤُول: «انا يهوه، هادي سميتي». فالكتاب المقدّس الإسم يهوه مدكور 7000 مرّة تقريبا.</p>
+    <div class="key-phrase ar">صلّي بتواضع ومن كلّ قلبك لربّي وتڤُول ليه باش تكتحسّ. الله القادر على كلّشي كيبيغي الصلوات اللّي جاية من القلب.</div>
+    <span class="verse-ref">— مزمور 2:65 · إشعياء 8:42</span>`
+  },
+  {
+    num: "9",
+    titleFr: "Montrer notre amour pour les autres",
+    titleAr: "كيفاش نبيّنو محبّتنا للخرين",
+    fr: `<p>Nous formons tous une famille car nous descendons tous d'Adam. Il est naturel d'aimer les membres de sa famille et de les respecter. Voici comment la Bible nous enseigne sur l'amour :</p>
+    <p><em>« Aime ton prochain comme toi-même. »</em> (Lévitique 19:19) — <em>« Aimez vos ennemis. »</em> (Matthieu 5:44)</p>
+    <div class="key-phrase">La Bible nous indique trois aspects de l'amour :<br>✦ L'amour est patient et doux<br>✦ L'amour ne cherche pas son propre intérêt<br>✦ L'amour ne se réjouit pas des mauvaises actions</div>`,
+    ar: `<p>حنا عائلة وحدة على حقّاش كلّنا من بونا آدم. وبطبيعة الحال اكلال العائلة كيبغيو ويحتارمو بعضياتهم. ولكن اليوم بحال الله المحبّة قليلة. وماشي الله اللّي بغى هادشي.</p>
+    <p>«خصّك تبغى اللّي قريب ليك كيما كتبغى راسك.» (لاويين 19:19) — «خصّكم تبغيو عديانكم». (متّى 44:5)</p>
+    <div class="key-phrase ar">«المحبّة صبّارة ولطيفة» — «المحبّة ما كتحسدش» — «المحبّة ما كتقلّبش على مصلحتها الشخصية» — «المحبّة ما كتدّيهاش فالشرّ اللّي داز عليها».</div>`
+  },
+  {
+    num: "10",
+    titleFr: "Aider les personnes dans le besoin",
+    titleAr: "المساعدة ديال المحتاجين كتجيب البركات",
+    fr: `<p>Dans le monde il y a beaucoup de gens sans abri qui souffrent de la faim. Mais Dieu nous enseigne que nous avons la responsabilité d'aider ces personnes. Dieu bénira ceux qui aident les autres.</p>
+    <p>La Bible dit : <em>« Celui qui a pitié des pauvres, c'est Jéhovah lui-même qu'il sert, et il le récompensera pour ce qu'il fait. »</em></p>
+    <p>Jésus a raconté l'histoire du bon Samaritain (Luc 10:29-37) qui a aidé un étranger blessé, peu importe sa nationalité ou sa religion.</p>
+    <span class="verse-ref">— Proverbes 17:19 · Amsal 31:14</span>`,
+    ar: `<p>بزّاف دالناس فالدنيا ما عندهمش السكنة وفيهم الجوع. وشي وحدين ما بقى ليهم امل. إلا اواوننا بحال هاد الناس، بلا شكّ ربّي غادي يباركنا ويرضي علينا!</p>
+    <p>كيعلّمنا بللّي الله غيحيّد الفقر والعداب. وقبلا كنتتساءل إمتى والمقالة الجاية نشوفو كيفاش البركات اللّي تجدها لك الله بالمحبّة ديالو.</p>
+    <div class="key-phrase ar">«اللّي يحنّ على المسكين كيسلّف يهوه، وهو غيجازيه على فعالو.»</div>
+    <span class="verse-ref">— امثال 17:19</span>`
+  },
+  {
+    num: "11",
+    titleFr: "Profiter des bénédictions éternelles sur la terre",
+    titleAr: "تمتّع بالبركات الدايمة على الارض",
+    fr: `<p>Dieu a promis à Abraham que quelqu'un de sa descendance apportera des bénédictions à tous les peuples de la terre. Celui qui accomplit cette promesse, c'est Jésus.</p>
+    <p>Jésus reviendra bientôt sur la terre. Il bénira tous ceux qui l'obéissent et qui l'honorent. Voici les miracles qui nous font entrevoir le futur :</p>
+    <p>✦ <strong>Compassion :</strong> Jésus a guéri les malades (Marc 1:40-42)<br>✦ <strong>Générosité :</strong> Jésus a nourri des milliers de personnes (Matthieu 14:21, 15:32-38)<br>✦ <strong>Miséricorde :</strong> Jésus a ressuscité les morts (Luc 7:12-15)</p>
+    <span class="verse-ref">— Génèse 18:22 · Galates 3:14</span>`,
+    ar: `<p>الله وعد النبي إبراهيم بللّي واحد من السلالة ديالو غادو يجيب البركات لكلّ شعوب الارض. (تكوين 18:22) هادي يكون النبي عيسى؟</p>
+    <p>النبي عيسى يرجع القريب على الارض. وقريب مللّي يبارك الله عندو القدرة على كلّ شي غيدير عجائب كبيرة.</p>
+    <p>✦ <strong>المحنّة:</strong> النبي عيسى شفى المرضى (مرقس 1:40-42)<br>✦ <strong>السخاوة:</strong> النبي عيسى وكّل الناس الجيعانين (متّى 14:21؛ 15:32-38)<br>✦ <strong>الشفقة:</strong> النبي عيسى حيا الموتى (لوقا 7:12-15)</p>
+    <div class="key-phrase ar">«الارض تعطي غلّتها، ويباركنا الله إلهنا.» — مزمور 6:67</div>`
+  }
+];
+
+const CARDS_DATA = {
+  "Thèmes principaux": [
+    { ar:"البركات", translit:"l-barakat", fr:"Les bénédictions", exAr:"البركات الدايمة من الله", exFr:"Les bénédictions éternelles de Dieu" },
+    { ar:"الحياة الدايمة", translit:"l-ḥyat d-dayma", fr:"La vie éternelle", exAr:"تمتّع بالحياة الدايمة", exFr:"Profite de la vie éternelle" },
+    { ar:"المحبّة", translit:"l-maḥabba", fr:"L'amour", exAr:"الله كيحبّنا بزّاف", exFr:"Dieu nous aime beaucoup" },
+    { ar:"الوعد", translit:"l-waʿd", fr:"La promesse", exAr:"وعد الله ما كيتبدّلش", exFr:"La promesse de Dieu ne change pas" },
+    { ar:"السلام", translit:"s-salâm", fr:"La paix", exAr:"شي نهار غادي نعيشو فالسلام", exFr:"Un jour nous vivrons dans la paix" },
+    { ar:"السعادة", translit:"s-saʿâda", fr:"Le bonheur", exAr:"ربّي غادي يعطينا السعادة", exFr:"Dieu va nous donner le bonheur" },
+  ],
+  "Nature & Création": [
+    { ar:"الشمس", translit:"š-šmṣ", fr:"Le soleil", exAr:"الله كيشرق بالشمس على الجميع", exFr:"Dieu fait briller le soleil pour tous" },
+    { ar:"الشتا", translit:"š-šta", fr:"La pluie / La saison des pluies", exAr:"الله كينزّل الشتا فوقتها", exFr:"Dieu envoie la pluie en son temps" },
+    { ar:"الارض", translit:"l-arḍ", fr:"La terre", exAr:"الله خلق الارض زوينة", exFr:"Dieu a créé une belle terre" },
+    { ar:"الماكلة", translit:"l-mâkla", fr:"La nourriture", exAr:"الله كيرزقنا بالماكلة", exFr:"Dieu nous pourvoit en nourriture" },
+    { ar:"اللباس", translit:"l-lbâṣ", fr:"Les vêtements", exAr:"الله كيرزقنا باللباس", exFr:"Dieu nous pourvoit en vêtements" },
+  ],
+  "Foi & Pratique": [
+    { ar:"الصلاة", translit:"ṣ-ṣlât", fr:"La prière", exAr:"داوم فالصلاة باش يرضي عليك الله", exFr:"Prie continuellement pour plaire à Dieu" },
+    { ar:"يهوه", translit:"Yahwa", fr:"Jéhovah (nom de Dieu)", exAr:"صلّي باسم يهوه", exFr:"Prie au nom de Jéhovah" },
+    { ar:"الكتاب المقدّس", translit:"l-ktâb l-muqaddas", fr:"La Bible", exAr:"الكتاب المقدّس فيه كلام الله", exFr:"La Bible contient la Parole de Dieu" },
+    { ar:"الانبياء", translit:"l-anbiyâʾ", fr:"Les prophètes", exAr:"الانبياء علّمونا على الله", exFr:"Les prophètes nous ont enseigné sur Dieu" },
+    { ar:"الإيمان", translit:"l-îmân", fr:"La foi / La croyance", exAr:"خصّنا يكون عندنا الإيمان", exFr:"Nous devons avoir la foi" },
+  ],
+  "Verbes clés": [
+    { ar:"كيحبّنا", translit:"kyyḥabbna", fr:"Il nous aime", exAr:"الله كيحبّنا وكيهتم بينا", exFr:"Dieu nous aime et prend soin de nous" },
+    { ar:"كيرزقنا", translit:"kyyrzqna", fr:"Il nous pourvoit / Il nous nourrit", exAr:"ربّي كيرزقنا من فضله", exFr:"Notre Seigneur nous nourrit par sa grâce" },
+    { ar:"يبارك", translit:"ybârak", fr:"Il bénit", exAr:"الله غادي يبارك كل الشعوب", exFr:"Dieu va bénir tous les peuples" },
+    { ar:"نتعلّمو", translit:"ntʿallmu", fr:"Nous apprenons", exAr:"نتعلّمو من الانبياء", exFr:"Nous apprenons des prophètes" },
+    { ar:"نشوفو", translit:"nšûfu", fr:"Nous voyons / regardons", exAr:"نشوفو اش وعد بيه الله", exFr:"Regardons ce que Dieu a promis" },
+    { ar:"يتحقّق", translit:"yytḥaqqaq", fr:"Cela se réalise", exAr:"وعد الله غادي يتحقّق", exFr:"La promesse de Dieu va se réaliser" },
+  ],
+  "Qualités de Dieu": [
+    { ar:"الرحمة", translit:"r-raḥma", fr:"La miséricorde / La compassion", exAr:"الله إله الرحمة والمحبّة", exFr:"Dieu est un Dieu de miséricorde et d'amour" },
+    { ar:"السخاوة", translit:"s-saḫâwa", fr:"La générosité", exAr:"النبي عيسى بيّن السخاوة", exFr:"Le prophète Jésus a montré la générosité" },
+    { ar:"الشفقة", translit:"š-šafaqa", fr:"La compassion / La pitié", exAr:"الله عندو الشفقة على الجميع", exFr:"Dieu a de la compassion pour tous" },
+    { ar:"الغفران", translit:"l-ɣufrân", fr:"Le pardon", exAr:"ربّي كيسامح بخاطرو", exFr:"Notre Seigneur pardonne par sa grâce" },
+  ],
+  "Vocabulaire courant": [
+    { ar:"بزّاف", translit:"bzzâf", fr:"Beaucoup / Très", exAr:"الله كيحبّنا بزّاف", exFr:"Dieu nous aime beaucoup" },
+    { ar:"داوم", translit:"dâwm", fr:"Continuellement / Toujours", exAr:"داوم فالصلاة", exFr:"Prie continuellement" },
+    { ar:"غادي", translit:"ɣâdi", fr:"Il va / futur proche", exAr:"هادشي غادي يتحقّق", exFr:"Cela va se réaliser" },
+    { ar:"واش", translit:"wâš", fr:"Est-ce que… ? / Si…", exAr:"واش بغيتي تعيش فالسلام؟", exFr:"Est-ce que tu veux vivre dans la paix ?" },
+    { ar:"بللّي", translit:"b-lli", fr:"Que… (conjonction)", exAr:"وعد بللّي غادي يعطي السلام", exFr:"Il a promis qu'il donnera la paix" },
+    { ar:"كاملين", translit:"kâmlîn", fr:"Complètement / Tous", exAr:"الله باغي يبارك الناس كاملين", exFr:"Dieu veut bénir tous les gens" },
+  ]
+};
+
+const QUIZ_DATA = [
+  { type:"vocab", q_fr:"Que signifie en darija :", q_ar:"البركات", opts:["Les difficultés","Les bénédictions","Les prières","Les prophètes"], ans:1, exp:"البركات = les bénédictions. Ex : «البركات الدايمة من الله» — les bénédictions éternelles de Dieu." },
+  { type:"vocab", q_fr:"Que signifie en darija :", q_ar:"الشتا", opts:["Le soleil","La prière","La pluie / saison des pluies","La nourriture"], ans:2, exp:"الشتا = la pluie (ou la saison des pluies). La brochure dit : «الله اللّي كينزّل الشتا» — Dieu qui envoie la pluie." },
+  { type:"content", q_fr:"Selon la brochure, combien de langues compte la traduction de la Bible ?", q_ar:"", opts:["Plus de 500","Plus de 1 000","Plus de 3 000","Environ 100"], ans:2, exp:"La brochure dit : «مترجم بكتر من 3000 لغة» — traduit en plus de 3 000 langues." },
+  { type:"vocab", q_fr:"Comment dit-on «Il nous aime» en darija ?", q_ar:"", opts:["كيرزقنا","كيحبّنا","كينزّل","يبارك"], ans:1, exp:"«كيحبّنا» (kyyḥabbna) = il nous aime. «الله كيحبّنا وهو اللّي خلقنا.»" },
+  { type:"phrase", q_fr:"Traduis cette phrase darija :", q_ar:"داوم فالصلاة باش يرضي عليك الله", opts:["Mange bien pour plaire à Dieu","Prie continuellement pour plaire à Dieu","Lis la Bible tous les jours","Va à la réunion chaque semaine"], ans:1, exp:"«داوم فالصلاة باش يرضي عليك الله» = Prie continuellement pour que Dieu soit satisfait de toi." },
+  { type:"vocab", q_fr:"Que signifie «يهوه» en darija ?", q_ar:"", opts:["La prière","Le pardon","Jéhovah — le nom propre de Dieu","Les anges"], ans:2, exp:"«يهوه» (Yahwa) est le nom propre de Dieu. La Bible le mentionne environ 7 000 fois." },
+  { type:"content", q_fr:"Quel prophète est décrit comme «un Dieu de miséricorde et de grâce» ?", q_ar:"", opts:["Abraham","Moïse","Jésus","David"], ans:1, exp:"Le prophète Moïse a appris de Dieu : «إله الرحمة والمحبّة» — un Dieu de miséricorde et d'amour (Exode 34:6, 7)." },
+  { type:"phrase", q_fr:"Traduis cette expression :", q_ar:"واش بغيتي تعيش فالسلام؟", opts:["Tu aimes lire la Bible ?","Est-ce que tu veux vivre dans la paix ?","Tu connais le nom de Dieu ?","Veux-tu apprendre la darija ?"], ans:1, exp:"«واش بغيتي تعيش فالسلام؟» = Est-ce que tu veux vivre dans la paix ?" },
+  { type:"vocab", q_fr:"Que signifie «بزّاف» ?", q_ar:"", opts:["Demain","Beaucoup / Très","Peut-être","Maintenant"], ans:1, exp:"«بزّاف» (bzzâf) = beaucoup, très. Ex : «الله كيحبّنا بزّاف» — Dieu nous aime beaucoup." },
+  { type:"content", q_fr:"Selon la brochure, comment Dieu se compare-t-il à propos de la vie quotidienne ?", q_ar:"", opts:["Comme une maison solide","Comme le soleil qui fait croître les plantes","Comme un roi puissant","Comme la mer profonde"], ans:1, exp:"La brochure compare Dieu au soleil : «الله اللّي خلقنا هو اللّي كيشرق بالشمس» — Dieu qui nous a créés est comme le soleil qui brille." },
+  { type:"phrase", q_fr:"Traduis :", q_ar:"وعد الله ما كيتبدّلش", opts:["La Bible est un vieux livre","La promesse de Dieu ne change pas","Les prophètes parlent en arabe","La prière est importante"], ans:1, exp:"«وعد الله ما كيتبدّلش» = La promesse de Dieu ne change pas." },
+  { type:"vocab", q_fr:"Que signifie «الانبياء» ?", q_ar:"", opts:["Les fidèles","Les anges","Les prophètes","Les livres saints"], ans:2, exp:"«الانبياء» (l-anbiyâʾ) = les prophètes. La brochure présente Ibrahim, Moussa et Jésus." },
+  { type:"content", q_fr:"Selon la brochure, combien de fois le nom Yahweh apparaît-il dans la Bible ?", q_ar:"", opts:["Environ 700 fois","Environ 3 000 fois","Environ 7 000 fois","Environ 1 000 fois"], ans:2, exp:"«الإسم يهوه مدكور 7000 مرّة تقريبا» — le nom Jéhovah est mentionné environ 7 000 fois." },
+  { type:"phrase", q_fr:"Traduis :", q_ar:"الله كيرزقنا بالماكلة واللباس", opts:["Dieu nous appelle à prier","Dieu nous pourvoit en nourriture et vêtements","Dieu a promis la paix éternelle","Dieu nous a créés avec amour"], ans:1, exp:"«الله كيرزقنا بالماكلة واللباس» = Dieu nous pourvoit en nourriture et en vêtements." },
+  { type:"vocab", q_fr:"Que veut dire «غادي» dans une phrase ?", q_ar:"", opts:["Peut-être","Il va… (futur proche)","Il vient de…","Seulement si…"], ans:1, exp:"«غادي» (ɣâdi) indique le futur proche. Ex : «هادشي غادي يتحقّق» — cela va se réaliser." },
+  { type:"content", q_fr:"Quel prophète a promis de bénir «toutes les familles de la terre» ?", q_ar:"", opts:["Moïse","David","Abraham","Jésus"], ans:2, exp:"Dieu a promis à Ibrahim : «بيك تكون البركة لكلّ شعوب الارض» (Genèse 12:3)." },
+  { type:"phrase", q_fr:"Traduis :", q_ar:"صلّي بتواضع ومن كلّ قلبك", opts:["Lis la Bible avec toute ton attention","Prie avec humilité et de tout ton cœur","Aide les autres de tout ton cœur","Travaille avec humilité et persévérance"], ans:1, exp:"«صلّي بتواضع ومن كلّ قلبك» = Prie avec humilité et de tout ton cœur." },
+  { type:"vocab", q_fr:"Que signifie «الشفقة» ?", q_ar:"", opts:["La générosité","La joie","La compassion / la pitié","La gratitude"], ans:2, exp:"«الشفقة» (š-šafaqa) = la compassion. La brochure décrit les miracles de Jésus : «الشفقة: النبي عيسى حيا الموتى»." },
+  { type:"content", q_fr:"Quelle preuve cite la brochure pour montrer que la Bible n'a pas changé ?", q_ar:"", opts:["Les livres de philosophie anciens","Les Manuscrits de la mer Morte","Les traductions en 3 000 langues","Les prophéties accomplies"], ans:1, exp:"La brochure cite les Manuscrits de la mer Morte trouvés en 1947, vieux de 2 000 ans, qui correspondent à la Bible actuelle." },
+  { type:"phrase", q_fr:"Traduis la promesse biblique :", q_ar:"«الارض تعطي غلّتها، ويباركنا الله إلهنا»", opts:["Nous devons travailler la terre avec soin","La terre donnera sa récolte, et Dieu notre Dieu nous bénira","Dieu a créé la terre pour les hommes justes","La nature prouve que Dieu existe"], ans:1, exp:"«الارض تعطي غلّتها، ويباركنا الله إلهنا» = La terre donnera sa récolte, et Dieu notre Dieu nous bénira (Psaume 67:6)." },
+];
+
+// ═══════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════
+let currentCategory = "Thèmes principaux";
+let cardIndex = 0;
+let isFlipped = false;
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let shuffledQuiz = [];
+
+// ═══════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ═══════════════════════════════════════
+//  READER
+// ═══════════════════════════════════════
+function buildReader() {
+  const c = document.getElementById('sections-container');
+  SECTIONS.forEach((sec, i) => {
+    const el = document.createElement('div');
+    el.className = 'section-card';
+    el.innerHTML = `
+      <div class="section-header" onclick="toggleSection(${i})" id="sh-${i}">
+        <span class="section-num">${sec.num}</span>
+        <div class="section-titles">
+          <div class="section-title-fr">${sec.titleFr}</div>
+          <div class="section-title-ar">${sec.titleAr}</div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="section-body" id="sb-${i}">
+        <div style="text-align:right;padding:8px 18px 0;border-top:1px solid var(--border)">
+          <button class="speak-btn" title="Écouter en darija" onclick="speakSection(${i})">🔊</button>
+        </div>
+        <div class="bilingual">
+          <div class="lang-col fr">
+            <div class="lang-label">Français</div>
+            ${sec.fr}
+          </div>
+          <div class="lang-col ar">
+            <div class="lang-label">الدارجة</div>
+            ${sec.ar}
+          </div>
+        </div>
+      </div>`;
+    c.appendChild(el);
+  });
+}
+
+function toggleSection(i) {
+  const sh = document.getElementById('sh-' + i);
+  const sb = document.getElementById('sb-' + i);
+  sh.classList.toggle('open');
+  sb.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════
+//  FLASHCARDS
+// ═══════════════════════════════════════
+function buildCategoryTabs() {
+  const c = document.getElementById('cat-tabs');
+  Object.keys(CARDS_DATA).forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (cat === currentCategory ? ' active' : '');
+    btn.textContent = cat;
+    btn.onclick = () => { selectCategory(cat); };
+    c.appendChild(btn);
+  });
+}
+
+function selectCategory(cat) {
+  currentCategory = cat;
+  cardIndex = 0;
+  isFlipped = false;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent === cat);
+  });
+  document.getElementById('the-card').classList.remove('flipped');
+  renderCard();
+}
+
+function renderCard() {
+  const cards = CARDS_DATA[currentCategory];
+  const card = cards[cardIndex];
+  isFlipped = false;
+  document.getElementById('the-card').classList.remove('flipped');
+  document.getElementById('fc-darija-text').textContent = card.ar;
+  document.getElementById('fc-translit').textContent = card.translit;
+  document.getElementById('fc-french-text').textContent = card.fr;
+  document.getElementById('fc-ex-ar').textContent = card.exAr;
+  document.getElementById('fc-ex-fr').textContent = card.exFr;
+  document.getElementById('fc-cur').textContent = cardIndex + 1;
+  document.getElementById('fc-total').textContent = cards.length;
+  document.getElementById('fc-idx-txt').textContent = `${cardIndex + 1} / ${cards.length}`;
+  document.getElementById('btn-prev').disabled = cardIndex === 0;
+  document.getElementById('btn-next-fc').disabled = cardIndex === cards.length - 1;
+  // Audio buttons
+  const frontAudio = document.getElementById('fc-audio-front');
+  const backAudio = document.getElementById('fc-audio-back');
+  if (frontAudio) { frontAudio.onclick = (e) => { e.stopPropagation(); speak(card.ar); }; }
+  if (backAudio)  { backAudio.onclick  = (e) => { e.stopPropagation(); speak(card.exAr); }; }
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('the-card').classList.toggle('flipped', isFlipped);
+}
+
+function prevCard() {
+  if (cardIndex > 0) { cardIndex--; renderCard(); }
+}
+
+function nextCard() {
+  const cards = CARDS_DATA[currentCategory];
+  if (cardIndex < cards.length - 1) { cardIndex++; renderCard(); }
+}
+
+// ═══════════════════════════════════════
+//  QUIZ
+// ═══════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a;
+}
+
+function initQuiz() {
+  shuffledQuiz = shuffle(QUIZ_DATA);
+  quizIndex = 0; quizScore = 0; quizAnswered = false;
+  document.getElementById('quiz-complete').classList.remove('show');
+  document.getElementById('quiz-container').style.display = 'block';
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = shuffledQuiz[quizIndex];
+  const total = shuffledQuiz.length;
+  document.getElementById('q-score').textContent = quizScore;
+  document.getElementById('q-num').textContent = `Q ${quizIndex + 1} / ${total}`;
+  document.getElementById('q-progress').style.width = (quizIndex / total * 100) + '%';
+
+  const typeBadges = { vocab:'badge-vocab', phrase:'badge-phrase', content:'badge-content' };
+  const typeLabels = { vocab:'Vocabulaire', phrase:'Phrase', content:'Contenu' };
+
+  let qHtml = `
+    <div class="quiz-card">
+      <span class="quiz-type-badge ${typeBadges[q.type]}">${typeLabels[q.type]}</span>`;
+
+  if (q.q_ar) {
+    qHtml += `<div class="quiz-question ar">${q.q_ar}</div>`;
+    if (q.q_fr) qHtml += `<div class="quiz-sub">${q.q_fr}</div>`;
+  } else {
+    qHtml += `<div class="quiz-question">${q.q_fr}</div>`;
+  }
+
+  qHtml += `<div class="quiz-options" id="q-opts">`;
+  q.opts.forEach((opt, i) => {
+    qHtml += `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`;
+  });
+  qHtml += `</div>
+      <div class="quiz-feedback" id="q-feedback"></div>
+      <button class="btn-next" id="btn-next-q" onclick="nextQuestion()">${quizIndex < shuffledQuiz.length - 1 ? 'Question suivante →' : 'Voir le résultat 🏁'}</button>
+    </div>`;
+
+  document.getElementById('quiz-container').innerHTML = qHtml;
+  quizAnswered = false;
+}
+
+function answerQuiz(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = shuffledQuiz[quizIndex];
+  const opts = document.querySelectorAll('.quiz-option');
+  const fb = document.getElementById('q-feedback');
+
+  opts.forEach(o => o.disabled = true);
+  opts[q.ans].classList.add('correct');
+
+  if (idx === q.ans) {
+    quizScore++;
+    opts[idx].classList.add('correct');
+    fb.className = 'quiz-feedback show correct-fb';
+    fb.innerHTML = `<div class="fb-title">✓ Correct ! مبروك</div><div class="fb-text">${q.exp}</div>`;
+  } else {
+    opts[idx].classList.add('wrong');
+    fb.className = 'quiz-feedback show wrong-fb';
+    fb.innerHTML = `<div class="fb-title">✗ Pas tout à fait…</div><div class="fb-text">${q.exp}</div>`;
+  }
+
+  document.getElementById('q-score').textContent = quizScore;
+  document.getElementById('btn-next-q').classList.add('show');
+}
+
+function nextQuestion() {
+  quizIndex++;
+  if (quizIndex >= shuffledQuiz.length) {
+    showQuizComplete();
+  } else {
+    renderQuizQuestion();
+  }
+}
+
+function showQuizComplete() {
+  document.getElementById('quiz-container').style.display = 'none';
+  document.getElementById('quiz-complete').classList.add('show');
+  const total = shuffledQuiz.length;
+  const pct = Math.round(quizScore / total * 100);
+  document.getElementById('qc-final').textContent = `${quizScore} / ${total}`;
+  document.getElementById('q-progress').style.width = '100%';
+  document.getElementById('q-score').textContent = quizScore;
+
+  let ar, msg;
+  if (pct >= 90) { ar = "ممتاز! الله يبارك فيك!"; msg = "Excellent ! Tu maîtrises très bien le vocabulaire de cette brochure."; }
+  else if (pct >= 70) { ar = "مزيان بزّاف! زيد فالتعلّم"; msg = "Très bien ! Continue à pratiquer pour encore mieux maîtriser la darija."; }
+  else if (pct >= 50) { ar = "مشي بأس! دير تكرار"; msg = "Pas mal ! Revois les flashcards et réessaie pour améliorer ton score."; }
+  else { ar = "زيد فالمحاولة، غادي تنجح!"; msg = "Continue à pratiquer ! Revois le lecteur et les flashcards, puis réessaie."; }
+
+  document.getElementById('qc-ar-msg').textContent = ar;
+  document.getElementById('qc-msg').textContent = msg;
+}
+
+function restartQuiz() { initQuiz(); }
+
+// ═══════════════════════════════════════
+//  B1 — 300 MOTS DU MINISTÈRE
+// ═══════════════════════════════════════
+
+const B1_WORDS = [
+  // ── DIEU & DIVIN ────────────────────────────────────────────
+  {theme:'dieu', ar:'الله', t:'llâh', fr:'Dieu', lvl:'core', ex_ar:'الله كيحبّنا بزّاف', ex_fr:'Dieu nous aime beaucoup'},
+  {theme:'dieu', ar:'ربّي', t:'rabbi', fr:'mon Seigneur / Dieu (personnel)', lvl:'core', ex_ar:'ربّي هو اللّي خلقني', ex_fr:'Mon Seigneur est celui qui m\'a créé'},
+  {theme:'dieu', ar:'يهوه', t:'Yahwa', fr:'Jéhovah — nom propre de Dieu', lvl:'core', ex_ar:'يهوه هو اسم الله', ex_fr:'Jéhovah est le nom de Dieu'},
+  {theme:'dieu', ar:'الخالق', t:'l-xâliq', fr:'le Créateur', lvl:'important', ex_ar:'الله هو الخالق ديال كلّشي', ex_fr:'Dieu est le Créateur de tout'},
+  {theme:'dieu', ar:'القادر', t:'l-qâdir', fr:'le Tout-Puissant', lvl:'important', ex_ar:'الله القادر على كلّشي', ex_fr:'Dieu peut tout faire'},
+  {theme:'dieu', ar:'الرحيم', t:'r-raḥîm', fr:'le Miséricordieux', lvl:'core', ex_ar:'الله رحيم وكيسامح', ex_fr:'Dieu est miséricordieux et pardonne'},
+  {theme:'dieu', ar:'المحبّة', t:'l-maḥabba', fr:'l\'amour', lvl:'core', ex_ar:'الله هو المحبّة', ex_fr:'Dieu est amour'},
+  {theme:'dieu', ar:'الرحمة', t:'r-raḥma', fr:'la miséricorde / la compassion', lvl:'core', ex_ar:'الله عندو الرحمة على الجميع', ex_fr:'Dieu a de la compassion pour tous'},
+  {theme:'dieu', ar:'الغفران', t:'l-ɣufrân', fr:'le pardon', lvl:'important', ex_ar:'ربّي كيسامح بخاطرو', ex_fr:'Notre Seigneur pardonne par grâce'},
+  {theme:'dieu', ar:'العدل', t:'l-ʿadl', fr:'la justice', lvl:'important', ex_ar:'الله كيحكم بالعدل', ex_fr:'Dieu juge avec justice'},
+  {theme:'dieu', ar:'السخاوة', t:'s-saxâwa', fr:'la générosité', lvl:'important', ex_ar:'الله عندو السخاوة مع البشر', ex_fr:'Dieu est généreux avec les hommes'},
+  {theme:'dieu', ar:'الأمانة', t:'l-amâna', fr:'la fidélité / la confiance', lvl:'advanced', ex_ar:'وعود الله فيها الأمانة', ex_fr:'Les promesses de Dieu sont fidèles'},
+  {theme:'dieu', ar:'الكمال', t:'l-kamâl', fr:'la perfection', lvl:'advanced', ex_ar:'الله كامل فكلّ شي', ex_fr:'Dieu est parfait en tout'},
+  {theme:'dieu', ar:'الإله', t:'l-ilâh', fr:'le dieu / la divinité', lvl:'core', ex_ar:'يهوه هو الإله الحقيقي الواحد', ex_fr:'Jéhovah est le seul vrai Dieu'},
+  {theme:'dieu', ar:'السلطان', t:'s-sulṭân', fr:'la souveraineté / le pouvoir', lvl:'advanced', ex_ar:'الله عندو السلطان على كلّشي', ex_fr:'Dieu a autorité sur tout'},
+
+  // ── FOI & SPIRITUEL ─────────────────────────────────────────
+  {theme:'foi', ar:'الإيمان', t:'l-îmân', fr:'la foi / la croyance', lvl:'core', ex_ar:'خصّنا يكون عندنا الإيمان', ex_fr:'Nous devons avoir la foi'},
+  {theme:'foi', ar:'الكتاب المقدّس', t:'l-ktâb l-muqaddas', fr:'la Bible', lvl:'core', ex_ar:'الكتاب المقدّس فيه كلام الله', ex_fr:'La Bible contient la parole de Dieu'},
+  {theme:'foi', ar:'الصلاة', t:'ṣ-ṣlât', fr:'la prière', lvl:'core', ex_ar:'داوم فالصلاة', ex_fr:'Prie continuellement'},
+  {theme:'foi', ar:'النبي', t:'n-nbi', fr:'le prophète', lvl:'core', ex_ar:'النبي عيسى كان رحيم', ex_fr:'Le prophète Jésus était doux'},
+  {theme:'foi', ar:'الانبياء', t:'l-anbiyâʾ', fr:'les prophètes', lvl:'core', ex_ar:'الانبياء علّمونا على الله', ex_fr:'Les prophètes nous ont enseigné sur Dieu'},
+  {theme:'foi', ar:'البركات', t:'l-barakat', fr:'les bénédictions', lvl:'core', ex_ar:'البركات الدايمة من الله', ex_fr:'Les bénédictions éternelles de Dieu'},
+  {theme:'foi', ar:'الوعد', t:'l-waʿd', fr:'la promesse', lvl:'core', ex_ar:'وعد الله ما كيتبدّلش', ex_fr:'La promesse de Dieu ne change pas'},
+  {theme:'foi', ar:'التوبة', t:'t-tawba', fr:'le repentir', lvl:'important', ex_ar:'الله كيقبل التوبة', ex_fr:'Dieu accepte le repentir'},
+  {theme:'foi', ar:'العبادة', t:'l-ʿibâda', fr:'l\'adoration / le culte', lvl:'important', ex_ar:'نخصّنا نعبدو الله', ex_fr:'Nous devons adorer Dieu'},
+  {theme:'foi', ar:'الخدمة', t:'l-xidma', fr:'le service / le ministère', lvl:'core', ex_ar:'الخدمة ديال يهوه مهمّة', ex_fr:'Le service de Jéhovah est important'},
+  {theme:'foi', ar:'الملائكة', t:'l-malâʾika', fr:'les anges', lvl:'important', ex_ar:'الله وصّل كلامو بالملائكة', ex_fr:'Dieu a transmis sa parole par les anges'},
+  {theme:'foi', ar:'الحق', t:'l-ḥaqq', fr:'la vérité', lvl:'core', ex_ar:'كلام الله هو الحق', ex_fr:'La parole de Dieu est la vérité'},
+  {theme:'foi', ar:'الإنجيل', t:'l-injîl', fr:'l\'Évangile / le Nouveau Testament', lvl:'important', ex_ar:'الإنجيل كيتكلّم على النبي عيسى', ex_fr:'L\'Évangile parle du prophète Jésus'},
+  {theme:'foi', ar:'التوراة', t:'t-tawrât', fr:'la Torah / l\'Ancien Testament', lvl:'important', ex_ar:'التوراة فيها تاريخ الانبياء', ex_fr:'La Torah contient l\'histoire des prophètes'},
+  {theme:'foi', ar:'الاهتداء', t:'l-ihtidâʾ', fr:'la guidance / le fait d\'être guidé', lvl:'advanced', ex_ar:'الله كيهدي اللّي باغيو', ex_fr:'Dieu guide ceux qui le veulent'},
+  {theme:'foi', ar:'الاقتناع', t:'l-iqtinâʿ', fr:'la conviction', lvl:'advanced', ex_ar:'عندي الاقتناع بكلام الله', ex_fr:'J\'ai la conviction dans la parole de Dieu'},
+  {theme:'foi', ar:'التعليم', t:'t-taʿlîm', fr:'l\'enseignement', lvl:'important', ex_ar:'تعليم الكتاب المقدّس مفيد', ex_fr:'L\'enseignement de la Bible est utile'},
+
+  // ── VIE & MONDE ─────────────────────────────────────────────
+  {theme:'vie', ar:'الحياة', t:'l-ḥyât', fr:'la vie', lvl:'core', ex_ar:'الله كيحبّ الحياة', ex_fr:'Dieu aime la vie'},
+  {theme:'vie', ar:'الموت', t:'l-mawt', fr:'la mort', lvl:'core', ex_ar:'الله غادي يتحيّد الموت', ex_fr:'Dieu va éliminer la mort'},
+  {theme:'vie', ar:'الارض', t:'l-arḍ', fr:'la terre', lvl:'core', ex_ar:'الله خلق الارض زوينة', ex_fr:'Dieu a créé une belle terre'},
+  {theme:'vie', ar:'السماء', t:'s-smâ', fr:'le ciel', lvl:'core', ex_ar:'الله كينزّل الشتا من السما', ex_fr:'Dieu envoie la pluie du ciel'},
+  {theme:'vie', ar:'السلام', t:'s-salâm', fr:'la paix', lvl:'core', ex_ar:'شي نهار غادي نعيشو فالسلام', ex_fr:'Un jour nous vivrons dans la paix'},
+  {theme:'vie', ar:'السعادة', t:'s-saʿâda', fr:'le bonheur', lvl:'core', ex_ar:'الله غادي يعطينا السعادة', ex_fr:'Dieu va nous donner le bonheur'},
+  {theme:'vie', ar:'الصحة', t:'ṣ-ṣaḥḥa', fr:'la santé', lvl:'core', ex_ar:'الله كيعطي الصحة للّي كيطلبها', ex_fr:'Dieu donne la santé à ceux qui la demandent'},
+  {theme:'vie', ar:'المرض', t:'l-mraḍ', fr:'la maladie', lvl:'core', ex_ar:'الله غادي يتحيّد المرض', ex_fr:'Dieu va éliminer la maladie'},
+  {theme:'vie', ar:'الألم', t:'l-alam', fr:'la douleur / la souffrance', lvl:'important', ex_ar:'الله كيحسّ بألمنا', ex_fr:'Dieu ressent notre douleur'},
+  {theme:'vie', ar:'العداب', t:'l-ʿadâb', fr:'la souffrance / la torture', lvl:'important', ex_ar:'غادي يتحيّد العداب للدوام', ex_fr:'La souffrance sera éliminée pour toujours'},
+  {theme:'vie', ar:'الفقر', t:'l-faqr', fr:'la pauvreté', lvl:'important', ex_ar:'الله كيحسّ بحال الفقراء', ex_fr:'Dieu est sensible à la situation des pauvres'},
+  {theme:'vie', ar:'الحرب', t:'l-ḥarb', fr:'la guerre', lvl:'core', ex_ar:'شي نهار ما غادي تكون حرب', ex_fr:'Un jour il n\'y aura plus de guerre'},
+  {theme:'vie', ar:'العنف', t:'l-ʿunf', fr:'la violence', lvl:'important', ex_ar:'الله ما كيحبّش العنف', ex_fr:'Dieu n\'aime pas la violence'},
+  {theme:'vie', ar:'الظلم', t:'ẓ-ẓulm', fr:'l\'injustice', lvl:'advanced', ex_ar:'الله غادي يوقف الظلم', ex_fr:'Dieu va arrêter l\'injustice'},
+  {theme:'vie', ar:'الطبيعة', t:'ṭ-ṭabiʿa', fr:'la nature', lvl:'core', ex_ar:'الطبيعة من بركات الله', ex_fr:'La nature fait partie des bénédictions de Dieu'},
+  {theme:'vie', ar:'الكون', t:'l-kawn', fr:'l\'univers', lvl:'advanced', ex_ar:'الله خلق الكون كلّو', ex_fr:'Dieu a créé tout l\'univers'},
+  {theme:'vie', ar:'المستقبل', t:'l-mustaqbal', fr:'le futur / l\'avenir', lvl:'core', ex_ar:'المستقبل ديالنا كيتعلّق بالله', ex_fr:'Notre avenir dépend de Dieu'},
+  {theme:'vie', ar:'الأمل', t:'l-amal', fr:'l\'espoir', lvl:'core', ex_ar:'الله كيعطينا الأمل', ex_fr:'Dieu nous donne l\'espoir'},
+  {theme:'vie', ar:'الفرحة', t:'l-farḥa', fr:'la joie', lvl:'core', ex_ar:'الإيمان كيعطي الفرحة', ex_fr:'La foi donne la joie'},
+  {theme:'vie', ar:'الوحدة', t:'l-waḥda', fr:'l\'unité / la solitude', lvl:'important', ex_ar:'غادي نعيشو فالوحدة', ex_fr:'Nous vivrons dans l\'unité'},
+
+  // ── VERBES D'ACTION ─────────────────────────────────────────
+  {theme:'action', ar:'كيحبّ', t:'kyyḥabb', fr:'il aime (habituellement)', lvl:'core', ex_ar:'الله كيحبّ الناس كلّهم', ex_fr:'Dieu aime toutes les personnes'},
+  {theme:'action', ar:'كيرزق', t:'kyyrzaq', fr:'il nourrit / pourvoit', lvl:'core', ex_ar:'الله كيرزقنا بكلّشي', ex_fr:'Dieu nous pourvoit de tout'},
+  {theme:'action', ar:'يبارك', t:'ybârak', fr:'il bénit', lvl:'core', ex_ar:'الله غادي يبارك الناس كاملين', ex_fr:'Dieu va bénir tous les gens'},
+  {theme:'action', ar:'كيسامح', t:'kyysâmaḥ', fr:'il pardonne', lvl:'core', ex_ar:'الله كيسامح اللّي يتوب', ex_fr:'Dieu pardonne celui qui se repent'},
+  {theme:'action', ar:'كيعلّم', t:'kyyʿallam', fr:'il enseigne', lvl:'core', ex_ar:'الله كيعلّمنا طريق الصواب', ex_fr:'Dieu nous enseigne le droit chemin'},
+  {theme:'action', ar:'يخلق', t:'yxluq', fr:'il crée', lvl:'core', ex_ar:'الله خلق الارض والسما', ex_fr:'Dieu a créé la terre et le ciel'},
+  {theme:'action', ar:'كيشفي', t:'kyyšfi', fr:'il guérit', lvl:'core', ex_ar:'النبي عيسى كيشفي المرضى', ex_fr:'Le prophète Jésus guérissait les malades'},
+  {theme:'action', ar:'يحيا', t:'yḥyâ', fr:'il ressuscite / il fait vivre', lvl:'important', ex_ar:'النبي عيسى يحيا الموتى', ex_fr:'Le prophète Jésus ressuscitait les morts'},
+  {theme:'action', ar:'كيسمع', t:'kyysmaʿ', fr:'il entend / écoute', lvl:'core', ex_ar:'الله كيسمع صلاتنا', ex_fr:'Dieu entend notre prière'},
+  {theme:'action', ar:'كيرسل', t:'kyyrasal', fr:'il envoie', lvl:'important', ex_ar:'الله رسل انبياءه', ex_fr:'Dieu a envoyé ses prophètes'},
+  {theme:'action', ar:'نصلّيو', t:'nṣllyu', fr:'nous prions', lvl:'core', ex_ar:'خصّنا نصلّيو ليهوه', ex_fr:'Nous devons prier Jéhovah'},
+  {theme:'action', ar:'نتعلّمو', t:'ntʿallmu', fr:'nous apprenons', lvl:'core', ex_ar:'نتعلّمو من الكتاب المقدّس', ex_fr:'Nous apprenons de la Bible'},
+  {theme:'action', ar:'نشوفو', t:'nšûfu', fr:'nous voyons / regardons', lvl:'core', ex_ar:'نشوفو اش وعد بيه الله', ex_fr:'Regardons ce que Dieu a promis'},
+  {theme:'action', ar:'نساعدو', t:'nsâʿdu', fr:'nous aidons', lvl:'core', ex_ar:'خصّنا نساعدو الناس المحتاجين', ex_fr:'Nous devons aider les gens dans le besoin'},
+  {theme:'action', ar:'نبيّنو', t:'nbayynu', fr:'nous montrons / démontrons', lvl:'important', ex_ar:'خصّنا نبيّنو المحبّة', ex_fr:'Nous devons montrer l\'amour'},
+  {theme:'action', ar:'نوري', t:'nwri', fr:'je montre / je fais voir', lvl:'core', ex_ar:'باغي نوريك هاد الكتاب', ex_fr:'Je veux te montrer ce livre'},
+  {theme:'action', ar:'كيتبدّل', t:'kyyytbaddal', fr:'il change', lvl:'important', ex_ar:'كلام الله ما كيتبدّلش', ex_fr:'La parole de Dieu ne change pas'},
+  {theme:'action', ar:'يتحقّق', t:'yytḥaqqaq', fr:'cela se réalise', lvl:'important', ex_ar:'وعود الله غادي تتحقّق', ex_fr:'Les promesses de Dieu vont se réaliser'},
+  {theme:'action', ar:'يتحيّد', t:'yytḥayyad', fr:'il est éliminé', lvl:'important', ex_ar:'الموت غادي يتحيّد للدوام', ex_fr:'La mort sera éliminée pour toujours'},
+  {theme:'action', ar:'كيطلب', t:'kyyṭlub', fr:'il demande', lvl:'core', ex_ar:'موسى طلب من الله باش يعلّمو', ex_fr:'Moïse a demandé à Dieu de lui enseigner'},
+  {theme:'action', ar:'كيوعد', t:'kyywaʿad', fr:'il promet', lvl:'core', ex_ar:'الله وعد بالسلام والسعادة', ex_fr:'Dieu a promis la paix et le bonheur'},
+  {theme:'action', ar:'كيفهم', t:'kyyfham', fr:'il comprend', lvl:'core', ex_ar:'واش فهمتي؟', ex_fr:'Est-ce que tu as compris ?'},
+  {theme:'action', ar:'كيقرا', t:'kyyqra', fr:'il lit', lvl:'core', ex_ar:'كيقرا الكتاب المقدّس كلّ نهار', ex_fr:'Il lit la Bible chaque jour'},
+  {theme:'action', ar:'داوم', t:'dâwm', fr:'continue / persiste (impératif)', lvl:'core', ex_ar:'داوم فالصلاة', ex_fr:'Continue dans la prière'},
+  {theme:'action', ar:'شوف', t:'šûf', fr:'regarde / vois (impératif)', lvl:'core', ex_ar:'شوف اش كيقول الكتاب', ex_fr:'Regarde ce que dit la Bible'},
+  {theme:'action', ar:'تعلّم', t:'tʿallam', fr:'apprends (impératif)', lvl:'core', ex_ar:'تعلّم من الانبياء', ex_fr:'Apprends des prophètes'},
+
+  // ── RELATIONS & PERSONNES ───────────────────────────────────
+  {theme:'relation', ar:'الناس', t:'n-nâs', fr:'les gens / les personnes', lvl:'core', ex_ar:'الله كيحبّ الناس كلّهم', ex_fr:'Dieu aime toutes les personnes'},
+  {theme:'relation', ar:'البشر', t:'l-bšar', fr:'les hommes / l\'humanité', lvl:'core', ex_ar:'الله خلق البشر', ex_fr:'Dieu a créé les hommes'},
+  {theme:'relation', ar:'العائلة', t:'l-ʿâʾila', fr:'la famille', lvl:'core', ex_ar:'الله كيبارك العائلات', ex_fr:'Dieu bénit les familles'},
+  {theme:'relation', ar:'الأولاد', t:'l-awlâd', fr:'les enfants', lvl:'core', ex_ar:'الأولاد نعمة من الله', ex_fr:'Les enfants sont une bénédiction de Dieu'},
+  {theme:'relation', ar:'الجيران', t:'l-jiyrân', fr:'les voisins', lvl:'important', ex_ar:'خصّنا نبغيو الجيران', ex_fr:'Nous devons aimer nos voisins'},
+  {theme:'relation', ar:'المسكين', t:'l-miskîn', fr:'le pauvre / la personne dans le besoin', lvl:'important', ex_ar:'اللّي يحنّ على المسكين كيسلّف يهوه', ex_fr:'Celui qui aide les pauvres prête à Jéhovah'},
+  {theme:'relation', ar:'المحتاج', t:'l-muḥtâj', fr:'celui dans le besoin', lvl:'important', ex_ar:'خصّنا نساعدو المحتاجين', ex_fr:'Nous devons aider ceux dans le besoin'},
+  {theme:'relation', ar:'الصاحب', t:'ṣ-ṣâḥab', fr:'l\'ami / le compagnon', lvl:'core', ex_ar:'يهوه كان صاحب ديال إبراهيم', ex_fr:'Jéhovah était l\'ami d\'Abraham'},
+  {theme:'relation', ar:'الخصم', t:'l-xaṣm', fr:'l\'ennemi / l\'adversaire', lvl:'advanced', ex_ar:'خصّنا نبغيو حتّى خصومنا', ex_fr:'Nous devons aimer même nos ennemis'},
+  {theme:'relation', ar:'الأخ', t:'l-axx', fr:'le frère', lvl:'core', ex_ar:'كلّنا إخوة', ex_fr:'Nous sommes tous frères'},
+  {theme:'relation', ar:'الشخص', t:'š-šaxṣ', fr:'la personne', lvl:'core', ex_ar:'كلّ شخص عزيز على الله', ex_fr:'Chaque personne est chère à Dieu'},
+  {theme:'relation', ar:'الشعب', t:'š-šaʿb', fr:'le peuple / la nation', lvl:'important', ex_ar:'الله باغي يبارك جميع الشعوب', ex_fr:'Dieu veut bénir tous les peuples'},
+  {theme:'relation', ar:'الأمّة', t:'l-umma', fr:'la nation / la communauté', lvl:'important', ex_ar:'كلّ امّة تقدر تسمع كلام الله', ex_fr:'Chaque nation peut entendre la parole de Dieu'},
+  {theme:'relation', ar:'الجماعة', t:'l-jamâʿa', fr:'la congrégation / le groupe', lvl:'advanced', ex_ar:'الجماعة كتساعد بعضياتهم', ex_fr:'La congrégation s\'entraide'},
+  {theme:'relation', ar:'السيّد', t:'s-siyyad', fr:'le seigneur / le maître', lvl:'important', ex_ar:'عيسى هو السيّد الأعلى', ex_fr:'Jésus est le Seigneur suprême'},
+
+  // ── TEMPS & DURÉE ───────────────────────────────────────────
+  {theme:'temps', ar:'للدوام', t:'l-l-dawâm', fr:'pour toujours / éternellement', lvl:'core', ex_ar:'البركات غادي تدوم للدوام', ex_fr:'Les bénédictions dureront pour toujours'},
+  {theme:'temps', ar:'دايمة', t:'dâyma', fr:'éternelle / permanente', lvl:'core', ex_ar:'البركات الدايمة من الله', ex_fr:'Les bénédictions éternelles de Dieu'},
+  {theme:'temps', ar:'شي نهار', t:'ši nhâr', fr:'un jour (dans le futur)', lvl:'core', ex_ar:'شي نهار غادي نعيشو فالسلام', ex_fr:'Un jour nous vivrons dans la paix'},
+  {theme:'temps', ar:'دابا', t:'dâba', fr:'maintenant / aujourd\'hui', lvl:'core', ex_ar:'دابا يمكن نتعلّمو من الانبياء', ex_fr:'Maintenant nous pouvons apprendre des prophètes'},
+  {theme:'temps', ar:'فالزمان القديم', t:'f-z-zamân l-qdîm', fr:'autrefois / dans les temps anciens', lvl:'important', ex_ar:'فالزمان القديم عطى الله كلامو للانبياء', ex_fr:'Autrefois Dieu a donné sa parole aux prophètes'},
+  {theme:'temps', ar:'القريب', t:'l-qrîb', fr:'bientôt / prochainement', lvl:'core', ex_ar:'النبي عيسى راجع القريب', ex_fr:'Le prophète Jésus revient bientôt'},
+  {theme:'temps', ar:'ألفي سنة', t:'alfayn sna', fr:'deux mille ans', lvl:'important', ex_ar:'هاد النصوص قديمة بألفي سنة', ex_fr:'Ces textes ont deux mille ans'},
+  {theme:'temps', ar:'فالبداية', t:'f-l-bdâya', fr:'au début / à l\'origine', lvl:'important', ex_ar:'فالبداية الله خلق الارض', ex_fr:'Au début Dieu a créé la terre'},
+  {theme:'temps', ar:'قبل', t:'qbal', fr:'avant', lvl:'core', ex_ar:'قبل ما نسقّلوه', ex_fr:'Avant que nous le lui demandions'},
+  {theme:'temps', ar:'بعد', t:'baʿd', fr:'après', lvl:'core', ex_ar:'بعد ما يتحقّق الوعد', ex_fr:'Après que la promesse se réalise'},
+  {theme:'temps', ar:'كلّ نهار', t:'kull nhâr', fr:'chaque jour', lvl:'core', ex_ar:'كلّ نهار كيقرا الكتاب', ex_fr:'Chaque jour il lit la Bible'},
+  {theme:'temps', ar:'السنة الخدمية', t:'s-sna l-xidmiyya', fr:'l\'année de service (sept-août)', lvl:'advanced', ex_ar:'السنة الخدمية من شتنبر لغشت', ex_fr:'L\'année de service va de septembre à août'},
+
+  // ── QUESTIONS & INTERROGATION ──────────────────────────────
+  {theme:'question', ar:'واش', t:'wâš', fr:'est-ce que… ? / si… ?', lvl:'core', ex_ar:'واش بغيتي تعيش فالسلام؟', ex_fr:'Est-ce que tu voudrais vivre dans la paix ?'},
+  {theme:'question', ar:'فين', t:'fîn', fr:'où ?', lvl:'core', ex_ar:'فين تلقى هاد الوعود؟', ex_fr:'Où trouver ces promesses ?'},
+  {theme:'question', ar:'كيفاش', t:'kîfâš', fr:'comment ?', lvl:'core', ex_ar:'كيفاش نتعلّمو من الانبياء؟', ex_fr:'Comment apprenons-nous des prophètes ?'},
+  {theme:'question', ar:'شحال', t:'šḥâl', fr:'combien ?', lvl:'core', ex_ar:'شحال الله كيحبّ البشر؟', ex_fr:'Combien Dieu aime-t-il les hommes ?'},
+  {theme:'question', ar:'علاش', t:'ʿlâš', fr:'pourquoi ?', lvl:'core', ex_ar:'علاش كاين بزّاف مشاكل؟', ex_fr:'Pourquoi y a-t-il tant de problèmes ?'},
+  {theme:'question', ar:'فمن', t:'fmman', fr:'de qui ?', lvl:'important', ex_ar:'فمن جاو هاد الوعود؟', ex_fr:'De qui viennent ces promesses ?'},
+  {theme:'question', ar:'أصيل', t:'aṣil', fr:'qui ? (emph.)', lvl:'advanced', ex_ar:'أصيل اللّي خلق الكون؟', ex_fr:'Qui a créé l\'univers ?'},
+  {theme:'question', ar:'واش كيجي فبالك', t:'wâš kyyji f-bâlak', fr:'est-ce que tu imagines ?', lvl:'core', ex_ar:'واش كيجي فبالك تعيش بلا مرض؟', ex_fr:'Est-ce que tu imagines vivre sans maladie ?'},
+  {theme:'question', ar:'ماذا', t:'mâdâ', fr:'qu\'est-ce que ? (arabe soutenu)', lvl:'important', ex_ar:'ماذا كيعلّمنا الكتاب المقدّس؟', ex_fr:'Qu\'est-ce que la Bible nous enseigne ?'},
+  {theme:'question', ar:'من يدري', t:'man ydri', fr:'qui sait ?', lvl:'advanced', ex_ar:'من يدري اش غادي يجرا', ex_fr:'Qui sait ce qui va arriver'},
+  {theme:'question', ar:'إمتا', t:'imtâ', fr:'quand ?', lvl:'core', ex_ar:'إمتا غادي يتحقّق هادشي؟', ex_fr:'Quand cela va-t-il se réaliser ?'},
+  {theme:'question', ar:'أشنو', t:'âšnu', fr:'qu\'est-ce que ? / c\'est quoi ?', lvl:'core', ex_ar:'أشنو كيعني الحياة الدايمة؟', ex_fr:'Qu\'est-ce que signifie la vie éternelle ?'},
+
+  // ── CONNECTEURS & STRUCTURE ─────────────────────────────────
+  {theme:'connec', ar:'إيوا', t:'îwa', fr:'donc / alors / eh bien', lvl:'core', ex_ar:'إيوا فين تلقى هاد الوعود؟', ex_fr:'Alors où trouver ces promesses ?'},
+  {theme:'connec', ar:'واخا هاكا', t:'wâxa hâka', fr:'pourtant / malgré cela', lvl:'core', ex_ar:'واخا هاكا الله كيرزقهم', ex_fr:'Pourtant Dieu les nourrit'},
+  {theme:'connec', ar:'بلا شكّ', t:'bla šakk', fr:'sans aucun doute', lvl:'core', ex_ar:'بلا شكّ هادشي غادي يتحقّق', ex_fr:'Sans aucun doute cela va se réaliser'},
+  {theme:'connec', ar:'بللّي', t:'b-lli', fr:'que… (conjonction)', lvl:'core', ex_ar:'وعد بللّي غادي يعطي السلام', ex_fr:'Il a promis qu\'il donnera la paix'},
+  {theme:'connec', ar:'اللّي', t:'lli', fr:'qui / que (relatif)', lvl:'core', ex_ar:'الله اللّي خلقنا', ex_fr:'Dieu qui nous a créés'},
+  {theme:'connec', ar:'إلا', t:'ila', fr:'si / sauf / mais (conditionnel)', lvl:'core', ex_ar:'إلا درنا جهدنا', ex_fr:'Si nous faisons des efforts'},
+  {theme:'connec', ar:'ولكن', t:'wlâkin', fr:'mais / cependant', lvl:'core', ex_ar:'ولكن الله قادر على كلّشي', ex_fr:'Mais Dieu peut tout faire'},
+  {theme:'connec', ar:'حتّى', t:'ḥattâ', fr:'jusqu\'à / même / pour que', lvl:'core', ex_ar:'حتّى الموتى يحياو', ex_fr:'Même les morts ressusciteront'},
+  {theme:'connec', ar:'بفضل', t:'b-faḍl', fr:'grâce à / par la grâce de', lvl:'important', ex_ar:'بفضل الله كلّشي ممكن', ex_fr:'Grâce à Dieu tout est possible'},
+  {theme:'connec', ar:'بواسطة', t:'b-wâsṭa', fr:'par le biais de / grâce à', lvl:'important', ex_ar:'بواسطة النبي عيسى جات البركة', ex_fr:'C\'est par le prophète Jésus que la bénédiction est venue'},
+  {theme:'connec', ar:'كيما', t:'kîma', fr:'comme / tel que', lvl:'core', ex_ar:'كيما كيستخدم مدير السكرتير', ex_fr:'Comme un directeur utilise un secrétaire'},
+  {theme:'connec', ar:'بحال', t:'bḥâl', fr:'comme / de la même façon que', lvl:'core', ex_ar:'الله كيرزقنا بحال الشمس', ex_fr:'Dieu nous nourrit comme le soleil'},
+  {theme:'connec', ar:'علاحسّاب', t:'ʿla ḥsâb', fr:'selon / d\'après', lvl:'advanced', ex_ar:'علاحسّاب الكتاب المقدّس', ex_fr:'Selon la Bible'},
+  {theme:'connec', ar:'من جهة أخرى', t:'mn jiha uxrâ', fr:'d\'un autre côté', lvl:'advanced', ex_ar:'من جهة أخرى الله كيسامح', ex_fr:'D\'un autre côté Dieu pardonne'},
+  {theme:'connec', ar:'فالواقع', t:'f-l-wâqiʿ', fr:'en réalité / en fait', lvl:'advanced', ex_ar:'فالواقع وعود الله صادقة', ex_fr:'En réalité les promesses de Dieu sont vraies'},
+  {theme:'connec', ar:'ولهاد السبب', t:'w-l-hâd s-sabab', fr:'et pour cette raison', lvl:'important', ex_ar:'ولهاد السبب خصّنا نصلّيو', ex_fr:'Et pour cette raison nous devons prier'},
+  {theme:'connec', ar:'فالأخير', t:'f-l-axîr', fr:'finalement / en dernier', lvl:'important', ex_ar:'فالأخير الله هو اللّي يبارك', ex_fr:'Finalement c\'est Dieu qui bénit'},
+  {theme:'connec', ar:'تقريبا', t:'taqrîban', fr:'environ / à peu près', lvl:'core', ex_ar:'يهوه مدكور 7000 مرّة تقريبا', ex_fr:'Jéhovah est mentionné environ 7 000 fois'},
+
+  // ── QUALIFICATIFS & ADJECTIFS ──────────────────────────────
+  {theme:'vie', ar:'زوين/زوينة', t:'zwîn/zwîna', fr:'beau/belle', lvl:'core', ex_ar:'الله خلق الارض زوينة', ex_fr:'Dieu a créé la belle terre'},
+  {theme:'vie', ar:'كبير', t:'kbîr', fr:'grand / important', lvl:'core', ex_ar:'الله كبير وقادر', ex_fr:'Dieu est grand et puissant'},
+  {theme:'vie', ar:'صغير', t:'ṣɣîr', fr:'petit / jeune', lvl:'core', ex_ar:'الله كيبارك الكبار والصغار', ex_fr:'Dieu bénit les grands et les petits'},
+  {theme:'vie', ar:'قديم', t:'qdîm', fr:'ancien / vieux', lvl:'core', ex_ar:'هاد النسخ قديمة جدًا', ex_fr:'Ces manuscrits sont très anciens'},
+  {theme:'vie', ar:'جديد', t:'jdîd', fr:'nouveau', lvl:'core', ex_ar:'الله غادي يعطي حياة جديدة', ex_fr:'Dieu va donner une nouvelle vie'},
+  {theme:'foi', ar:'حقيقي', t:'ḥaqîqi', fr:'vrai / réel', lvl:'core', ex_ar:'يهوه هو الإله الحقيقي', ex_fr:'Jéhovah est le vrai Dieu'},
+  {theme:'foi', ar:'مهمّ', t:'muhimm', fr:'important', lvl:'core', ex_ar:'الصلاة مهمّة بزّاف', ex_fr:'La prière est très importante'},
+  {theme:'foi', ar:'مزيان', t:'mzyân', fr:'bien / bon / correct', lvl:'core', ex_ar:'شوف مزيان اش كيقول الكتاب', ex_fr:'Regarde bien ce que dit la Bible'},
+  {theme:'relation', ar:'كامل', t:'kâmal', fr:'complet / tous / entier', lvl:'core', ex_ar:'الله باغي يبارك الناس كاملين', ex_fr:'Dieu veut bénir toutes les personnes'},
+  {theme:'vie', ar:'وحيد', t:'wḥîd', fr:'unique / seul', lvl:'core', ex_ar:'يهوه هو الإله الوحيد', ex_fr:'Jéhovah est l\'unique Dieu'},
+  {theme:'vie', ar:'راضي', t:'râḍi', fr:'satisfait / content', lvl:'important', ex_ar:'الله كيكون راضي علينا', ex_fr:'Dieu est satisfait de nous'},
+  {theme:'foi', ar:'متأكّد', t:'mtâkkad', fr:'certain / convaincu', lvl:'important', ex_ar:'أنا متأكّد من وعود الله', ex_fr:'Je suis certain des promesses de Dieu'},
+
+  // ── MINISTÈRE SPÉCIFIQUE ────────────────────────────────────
+  {theme:'foi', ar:'المجلّة', t:'l-majalla', fr:'la revue / le magazine', lvl:'core', ex_ar:'هادي مجلّة بالدارجة', ex_fr:'C\'est une revue en darija'},
+  {theme:'foi', ar:'المطبوعة', t:'l-maṭbûʿa', fr:'la publication', lvl:'important', ex_ar:'هاد المطبوعة من شهود يهوه', ex_fr:'Cette publication est des Témoins de Jéhovah'},
+  {theme:'foi', ar:'الدراسة', t:'d-drâsa', fr:'l\'étude', lvl:'core', ex_ar:'الدراسة الكتابية مهمّة', ex_fr:'L\'étude biblique est importante'},
+  {theme:'foi', ar:'المقالة', t:'l-maqâla', fr:'l\'article', lvl:'core', ex_ar:'هاد المقالة كتشرح الحياة الدايمة', ex_fr:'Cet article explique la vie éternelle'},
+  {theme:'foi', ar:'الرسالة', t:'r-risâla', fr:'le message / la lettre', lvl:'core', ex_ar:'كلام الله هو رسالة للناس', ex_fr:'La parole de Dieu est un message pour les gens'},
+  {theme:'foi', ar:'الزيارة', t:'z-zyâra', fr:'la visite', lvl:'core', ex_ar:'غادي نزور الناس فالخدمة', ex_fr:'Nous allons rendre visite aux gens dans le service'},
+  {theme:'foi', ar:'الشهادة', t:'š-šahâda', fr:'le témoignage', lvl:'important', ex_ar:'نعطيو الشهادة لكلّشي', ex_fr:'Nous rendons témoignage à tout le monde'},
+  {theme:'foi', ar:'الحضور', t:'l-ḥuḍûr', fr:'la présence / la venue', lvl:'advanced', ex_ar:'حضور عيسى قريب', ex_fr:'La venue de Jésus est proche'},
+  {theme:'foi', ar:'الفردوس', t:'l-fardûs', fr:'le paradis', lvl:'core', ex_ar:'الله غادي يرجع الفردوس للارض', ex_fr:'Dieu va restaurer le paradis sur terre'},
+  {theme:'foi', ar:'الملكوت', t:'l-malkût', fr:'le Royaume (de Dieu)', lvl:'core', ex_ar:'ملكوت الله غادي يحكم', ex_fr:'Le Royaume de Dieu va gouverner'},
+  {theme:'foi', ar:'المسيح', t:'l-masîḥ', fr:'le Messie / le Christ', lvl:'important', ex_ar:'عيسى هو المسيح اللّي وعد بيه الله', ex_fr:'Jésus est le Messie que Dieu avait promis'},
+  {theme:'foi', ar:'الخلاص', t:'l-xalâṣ', fr:'le salut / la délivrance', lvl:'important', ex_ar:'الله يعطي الخلاص للّي كيؤمنو بيه', ex_fr:'Dieu donne le salut à ceux qui croient en lui'},
+  {theme:'foi', ar:'البعث', t:'l-baʿṯ', fr:'la résurrection', lvl:'important', ex_ar:'عيسى وعد بالبعث للموتى', ex_fr:'Jésus a promis la résurrection des morts'},
+  {theme:'relation', ar:'الضيف', t:'ḍ-ḍayf', fr:'l\'invité / le visiteur', lvl:'important', ex_ar:'إبراهيم كان كريم مع الضيوف', ex_fr:'Abraham était généreux avec ses hôtes'},
+  {theme:'vie', ar:'النعمة', t:'n-niʿma', fr:'la grâce / la bénédiction / le bienfait', lvl:'core', ex_ar:'الشتا نعمة من الله', ex_fr:'La pluie est un bienfait de Dieu'},
+
+  // ── CORPS & SANTÉ ───────────────────────────────────────────
+  {theme:'vie', ar:'العين', t:'l-ʿayn', fr:'l\'œil / les yeux', lvl:'core', ex_ar:'النبي عيسى شفى العميان — اللّي ما كيشوفوش بعيونهم', ex_fr:'Le prophète Jésus a guéri les aveugles'},
+  {theme:'vie', ar:'الأذن', t:'l-udun', fr:'l\'oreille', lvl:'core', ex_ar:'الله كيسمع بكلّ أذن', ex_fr:'Dieu entend chaque oreille'},
+  {theme:'vie', ar:'القلب', t:'l-qalb', fr:'le cœur (sens et organe)', lvl:'core', ex_ar:'صلّي من كلّ قلبك', ex_fr:'Prie de tout ton cœur'},
+  {theme:'vie', ar:'الجسد', t:'l-jasad', fr:'le corps', lvl:'important', ex_ar:'الله خلق الجسد كامل', ex_fr:'Dieu a créé le corps en parfait état'},
+  {theme:'vie', ar:'الروح', t:'r-rûḥ', fr:'l\'esprit / le souffle de vie', lvl:'core', ex_ar:'الله نفخ الروح فآدم', ex_fr:'Dieu a insufflé le souffle de vie en Adam'},
+  {theme:'vie', ar:'العقل', t:'l-ʿaql', fr:'l\'intelligence / la raison', lvl:'important', ex_ar:'الله عطانا العقل باش نفهمو', ex_fr:'Dieu nous a donné la raison pour comprendre'},
+  {theme:'vie', ar:'الإنسان', t:'l-insân', fr:'l\'être humain / l\'homme', lvl:'core', ex_ar:'كلّ إنسان عزيز على الله', ex_fr:'Tout être humain est précieux pour Dieu'},
+  {theme:'vie', ar:'آدم', t:'Âdam', fr:'Adam (premier homme)', lvl:'core', ex_ar:'كلّنا من بونا آدم', ex_fr:'Nous descendons tous d\'Adam'},
+
+  // ── NATURE & CRÉATION ───────────────────────────────────────
+  {theme:'vie', ar:'الشجر', t:'š-šjar', fr:'les arbres', lvl:'core', ex_ar:'الشمس كتعطي القوّة للشجر', ex_fr:'Le soleil donne de la force aux arbres'},
+  {theme:'vie', ar:'الوراق', t:'l-warrâq', fr:'les feuilles', lvl:'important', ex_ar:'الشجر كيخرج الوراق بسبب الشمس', ex_fr:'Les arbres produisent des feuilles grâce au soleil'},
+  {theme:'vie', ar:'الورد', t:'l-ward', fr:'les fleurs', lvl:'core', ex_ar:'الورد ما كيتعّبش ولا يغزل', ex_fr:'Les fleurs ne travaillent ni ne filent'},
+  {theme:'vie', ar:'الفواكه', t:'l-fawâkah', fr:'les fruits', lvl:'core', ex_ar:'الشجر كيعطي الفواكه بفضل الماء', ex_fr:'Les arbres donnent des fruits grâce à l\'eau'},
+  {theme:'vie', ar:'الماء', t:'l-mâ', fr:'l\'eau', lvl:'core', ex_ar:'الله كيرزقنا بالماء', ex_fr:'Dieu nous pourvoit en eau'},
+  {theme:'vie', ar:'الجبال', t:'l-jbâl', fr:'les montagnes', lvl:'important', ex_ar:'الله خلق الجبال والبحار', ex_fr:'Dieu a créé les montagnes et les mers'},
+  {theme:'vie', ar:'البحر', t:'l-baḥr', fr:'la mer / l\'océan', lvl:'core', ex_ar:'البحر من خلق الله', ex_fr:'La mer est une création de Dieu'},
+  {theme:'vie', ar:'الطيور', t:'ṭ-ṭyûr', fr:'les oiseaux', lvl:'core', ex_ar:'طيور السما ما كيزرعوش', ex_fr:'Les oiseaux du ciel ne sèment pas'},
+  {theme:'vie', ar:'الليل', t:'l-lîl', fr:'la nuit', lvl:'core', ex_ar:'الله خلق الليل والنهار', ex_fr:'Dieu a créé la nuit et le jour'},
+  {theme:'vie', ar:'النهار', t:'n-nhâr', fr:'le jour', lvl:'core', ex_ar:'كلّ نهار كيقرا كلام الله', ex_fr:'Chaque jour il lit la parole de Dieu'},
+  {theme:'vie', ar:'الفصول', t:'l-fuṣûl', fr:'les saisons', lvl:'important', ex_ar:'الله خلق الفصول الأربعة', ex_fr:'Dieu a créé les quatre saisons'},
+  {theme:'vie', ar:'الزرع', t:'z-zarʿ', fr:'la culture / les semailles', lvl:'important', ex_ar:'الطيور ما كيزرعوش', ex_fr:'Les oiseaux ne sèment pas'},
+
+  // ── ÉMOTIONS & ÉTAT ─────────────────────────────────────────
+  {theme:'vie', ar:'الهمّ', t:'l-hamm', fr:'le souci / l\'inquiétude', lvl:'core', ex_ar:'الله كيبعد الهمّ على اللّي كيثقو فيه', ex_fr:'Dieu éloigne l\'inquiétude de ceux qui lui font confiance'},
+  {theme:'vie', ar:'الخوف', t:'l-xûf', fr:'la peur / la crainte', lvl:'core', ex_ar:'الإيمان كيبعد الخوف', ex_fr:'La foi chasse la peur'},
+  {theme:'vie', ar:'الراحة', t:'r-râḥa', fr:'le repos / la paix intérieure', lvl:'core', ex_ar:'الصلاة كتعطي الراحة للقلب', ex_fr:'La prière donne la paix au cœur'},
+  {theme:'vie', ar:'الصبر', t:'ṣ-ṣbar', fr:'la patience', lvl:'core', ex_ar:'الله كيبارك الصبّارين', ex_fr:'Dieu bénit les patients'},
+  {theme:'vie', ar:'التواضع', t:'t-tawâḍuʿ', fr:'l\'humilité', lvl:'important', ex_ar:'صلّي بتواضع ومن كلّ قلبك', ex_fr:'Prie avec humilité et de tout ton cœur'},
+  {theme:'vie', ar:'الشكر', t:'š-šukr', fr:'la gratitude / le remerciement', lvl:'core', ex_ar:'خصّنا نشكرو الله على نعمو', ex_fr:'Nous devons remercier Dieu pour ses bienfaits'},
+  {theme:'vie', ar:'الثقة', t:'ṯ-ṯiqa', fr:'la confiance', lvl:'important', ex_ar:'خصّنا نثقو فالله', ex_fr:'Nous devons faire confiance à Dieu'},
+  {theme:'vie', ar:'الإصرار', t:'l-iṣrâr', fr:'la persévérance', lvl:'advanced', ex_ar:'داوم فالصلاة بالإصرار', ex_fr:'Continue dans la prière avec persévérance'},
+  {theme:'vie', ar:'الخجل', t:'l-xjal', fr:'la honte / la timidité', lvl:'advanced', ex_ar:'ما خصّناش نخجلو من كلام الله', ex_fr:'Nous ne devons pas avoir honte de la parole de Dieu'},
+  {theme:'vie', ar:'الأسف', t:'l-asaf', fr:'le regret', lvl:'advanced', ex_ar:'الله ما كيرضاش بالأسف', ex_fr:'Dieu ne veut pas que nous vivions dans le regret'},
+
+  // ── MOUVEMENTS & ACTIONS PHYSIQUES ──────────────────────────
+  {theme:'action', ar:'يمشي', t:'ymši', fr:'il marche / il va', lvl:'core', ex_ar:'النبي عيسى كان كيمشي بين الناس', ex_fr:'Le prophète Jésus marchait parmi les gens'},
+  {theme:'action', ar:'يجي', t:'yji', fr:'il vient', lvl:'core', ex_ar:'النبي عيسى غادي يجي من جديد', ex_fr:'Le prophète Jésus va revenir'},
+  {theme:'action', ar:'يرجع', t:'yarjaʿ', fr:'il revient / il retourne', lvl:'core', ex_ar:'النبي عيسى غادي يرجع القريب', ex_fr:'Le prophète Jésus va revenir bientôt'},
+  {theme:'action', ar:'يعطي', t:'yʿṭi', fr:'il donne', lvl:'core', ex_ar:'الله كيعطينا كلّ ما نحتاجو', ex_fr:'Dieu nous donne tout ce dont nous avons besoin'},
+  {theme:'action', ar:'يقبل', t:'yqbal', fr:'il accepte / il reçoit', lvl:'core', ex_ar:'الله كيقبل التوبة', ex_fr:'Dieu accepte le repentir'},
+  {theme:'action', ar:'يساعد', t:'ysâʿad', fr:'il aide', lvl:'core', ex_ar:'الله كيساعد اللّي كيطلبو منّو', ex_fr:'Dieu aide ceux qui le demandent'},
+  {theme:'action', ar:'يحفظ', t:'yḥfaẓ', fr:'il protège / il garde / il mémorise', lvl:'core', ex_ar:'الله كيحفظ كلامو', ex_fr:'Dieu préserve sa parole'},
+  {theme:'action', ar:'يخبر', t:'yxbar', fr:'il informe / il raconte', lvl:'core', ex_ar:'الانبياء خبرونا على بركات الله', ex_fr:'Les prophètes nous ont informés des bénédictions de Dieu'},
+  {theme:'action', ar:'يكتب', t:'yktab', fr:'il écrit', lvl:'core', ex_ar:'الله ستخدم رجال باش يكتبو الكتاب المقدّس', ex_fr:'Dieu a utilisé des hommes pour écrire la Bible'},
+  {theme:'action', ar:'يترجم', t:'ytarjam', fr:'il traduit', lvl:'important', ex_ar:'الكتاب المقدّس ترجم لبزّاف دالّغات', ex_fr:'La Bible a été traduite en beaucoup de langues'},
+  {theme:'action', ar:'يدعو', t:'ydʿu', fr:'il appelle / il invite', lvl:'important', ex_ar:'الله كيدعو الناس باش يؤمنو بيه', ex_fr:'Dieu appelle les gens à croire en lui'},
+  {theme:'action', ar:'يؤمن', t:'yuʾmin', fr:'il croit / il a foi', lvl:'core', ex_ar:'اللّي كيؤمن بالله عندو الحياة الدايمة', ex_fr:'Celui qui croit en Dieu a la vie éternelle'},
+  {theme:'action', ar:'يطيع', t:'yṭîʿ', fr:'il obéit', lvl:'core', ex_ar:'خصّنا نطيعو الله', ex_fr:'Nous devons obéir à Dieu'},
+  {theme:'action', ar:'يتذكّر', t:'ytdakkar', fr:'il se souvient', lvl:'core', ex_ar:'خصّنا نتذكّرو وعود الله', ex_fr:'Nous devons nous souvenir des promesses de Dieu'},
+  {theme:'action', ar:'يفكّر', t:'yfakkar', fr:'il réfléchit / il pense', lvl:'core', ex_ar:'كيجي فبالي نفكّر فكلام الله', ex_fr:'Je pense souvent à la parole de Dieu'},
+  {theme:'action', ar:'يحكي', t:'yḥki', fr:'il raconte / il parle', lvl:'core', ex_ar:'النبي عيسى كان كيحكي بالأمثال', ex_fr:'Le prophète Jésus parlait en paraboles'},
+  {theme:'action', ar:'يستمع', t:'ystamʿ', fr:'il écoute attentivement', lvl:'core', ex_ar:'خصّنا نستمعو لكلام الله', ex_fr:'Nous devons écouter attentivement la parole de Dieu'},
+  {theme:'action', ar:'يحتاج', t:'yḥtâj', fr:'il a besoin', lvl:'core', ex_ar:'الناس كيحتاجو لكلام الله', ex_fr:'Les gens ont besoin de la parole de Dieu'},
+
+  // ── LIEUX ───────────────────────────────────────────────────
+  {theme:'relation', ar:'البيت', t:'l-bît', fr:'la maison / le foyer', lvl:'core', ex_ar:'خصّنا نطبّقو كلام الله فالبيت', ex_fr:'Nous devons appliquer la parole de Dieu à la maison'},
+  {theme:'relation', ar:'البلاد', t:'l-blâd', fr:'le pays / la ville', lvl:'core', ex_ar:'كلّ بلاد عندها ناس باغيين يسمعو', ex_fr:'Chaque pays a des gens qui veulent entendre'},
+  {theme:'relation', ar:'المدينة', t:'l-madîna', fr:'la ville', lvl:'core', ex_ar:'النبي عيسى مشى لبزّاف دالمدن', ex_fr:'Le prophète Jésus est allé dans beaucoup de villes'},
+  {theme:'relation', ar:'القرية', t:'l-qarya', fr:'le village', lvl:'important', ex_ar:'الله كيبارك حتّى ساكنة القرى الصغيرة', ex_fr:'Dieu bénit même les habitants des petits villages'},
+  {theme:'relation', ar:'الطريق', t:'ṭ-ṭriq', fr:'le chemin / la voie', lvl:'core', ex_ar:'الله كيعلّمنا الطريق الصواب', ex_fr:'Dieu nous enseigne le bon chemin'},
+
+  // ── COMMUNICATION ───────────────────────────────────────────
+  {theme:'connec', ar:'المعنى', t:'l-maʿnâ', fr:'le sens / la signification', lvl:'core', ex_ar:'أشنو كيعني الحياة الدايمة؟', ex_fr:'Que signifie la vie éternelle ?'},
+  {theme:'connec', ar:'المثال', t:'l-miṯâl', fr:'l\'exemple / la parabole', lvl:'core', ex_ar:'النبي عيسى كان كيعطي الأمثال', ex_fr:'Le prophète Jésus donnait des exemples'},
+  {theme:'connec', ar:'التفسير', t:'t-tafsîr', fr:'l\'explication / l\'interprétation', lvl:'important', ex_ar:'الكتاب المقدّس كيعطي التفسير الصحيح', ex_fr:'La Bible donne l\'explication correcte'},
+  {theme:'connec', ar:'الجواب', t:'l-jwâb', fr:'la réponse', lvl:'core', ex_ar:'الكتاب المقدّس فيه الجواب', ex_fr:'La Bible contient la réponse'},
+  {theme:'connec', ar:'السؤال', t:'s-suʾâl', fr:'la question', lvl:'core', ex_ar:'واش عندك أي سؤال؟', ex_fr:'Est-ce que tu as une question ?'},
+  {theme:'connec', ar:'النقطة', t:'n-nuqṭa', fr:'le point / le sujet', lvl:'core', ex_ar:'هاد النقطة مهمّة بزّاف', ex_fr:'Ce point est très important'},
+  {theme:'connec', ar:'الكلمة', t:'l-kalima', fr:'le mot / la parole', lvl:'core', ex_ar:'كلمة الله صادقة', ex_fr:'La parole de Dieu est vraie'},
+  {theme:'connec', ar:'الكلام', t:'l-kalâm', fr:'le discours / la parole (ensemble)', lvl:'core', ex_ar:'كلام الله يبقى للدوام', ex_fr:'La parole de Dieu demeure pour toujours'},
+  {theme:'connec', ar:'بمعنى', t:'b-maʿnâ', fr:'c\'est-à-dire / au sens de', lvl:'important', ex_ar:'بمعنى، الحياة الدايمة هي…', ex_fr:'C\'est-à-dire que la vie éternelle c\'est…'},
+  {theme:'connec', ar:'مثلا', t:'maṯalan', fr:'par exemple', lvl:'core', ex_ar:'مثلا النبي عيسى شفى المرضى', ex_fr:'Par exemple le prophète Jésus a guéri les malades'},
+  {theme:'connec', ar:'أيضا', t:'ayḍan', fr:'aussi / également', lvl:'core', ex_ar:'أيضا الله كيبارك الصالحين', ex_fr:'Dieu bénit également les justes'},
+  {theme:'connec', ar:'وزيدون', t:'w-zîdun', fr:'de plus / en outre (darija)', lvl:'core', ex_ar:'وزيدون النبي عيسى حيا الموتى', ex_fr:'De plus, le prophète Jésus a ressuscité les morts'},
+  {theme:'connec', ar:'بالتالي', t:'b-t-tâli', fr:'par conséquent / donc', lvl:'important', ex_ar:'بالتالي وعود الله حقيقية', ex_fr:'Par conséquent les promesses de Dieu sont vraies'},
+
+  // ── NOMBRES & QUANTITÉS ─────────────────────────────────────
+  {theme:'temps', ar:'كتير', t:'ktîr', fr:'beaucoup / nombreux', lvl:'core', ex_ar:'عندو كتير دالوعود', ex_fr:'Il a beaucoup de promesses'},
+  {theme:'temps', ar:'شوية', t:'šwiyya', fr:'un peu / quelques', lvl:'core', ex_ar:'قرا شوية من الكتاب', ex_fr:'Il a lu un peu du livre'},
+  {theme:'temps', ar:'كلّ', t:'kull', fr:'tout / chaque', lvl:'core', ex_ar:'كلّ واحد يقدر يقرا الكتاب المقدّس', ex_fr:'Tout le monde peut lire la Bible'},
+  {theme:'temps', ar:'غير', t:'ɣir', fr:'seulement / juste', lvl:'core', ex_ar:'الله عندو غير إسم واحد', ex_fr:'Dieu n\'a qu\'un seul nom'},
+  {theme:'temps', ar:'بكري', t:'bakri', fr:'tôt / de bonne heure', lvl:'important', ex_ar:'من بكري كان الله كيكلّم الانبياء', ex_fr:'Dès les temps anciens Dieu parlait aux prophètes'},
+  {theme:'temps', ar:'ما زال', t:'mâ zâl', fr:'encore / toujours (encore)', lvl:'core', ex_ar:'ما زال كلام الله صالح لليوم', ex_fr:'La parole de Dieu est encore valable aujourd\'hui'},
+  {theme:'temps', ar:'فالآخر', t:'f-l-âxir', fr:'à la fin / finalement', lvl:'core', ex_ar:'فالآخر الله غادي يبارك الجميع', ex_fr:'Finalement Dieu va bénir tout le monde'},
+  {theme:'temps', ar:'من ذاك الوقت', t:'mn dâk l-waqt', fr:'depuis ce moment-là', lvl:'advanced', ex_ar:'من ذاك الوقت وعد الله ما تغيّرش', ex_fr:'Depuis ce moment-là la promesse de Dieu n\'a pas changé'},
+
+  // ── FOI PRATIQUE & MINISTÈRE ÉTENDU ─────────────────────────
+  {theme:'foi', ar:'التوكّل', t:'t-tawakkul', fr:'la confiance totale en Dieu', lvl:'advanced', ex_ar:'التوكّل على الله يعطي الراحة', ex_fr:'La confiance totale en Dieu donne la paix'},
+  {theme:'foi', ar:'الشكوى', t:'š-škwâ', fr:'la plainte / la lamentation', lvl:'advanced', ex_ar:'يمكنك تقول لله شكواك', ex_fr:'Tu peux dire à Dieu ta plainte'},
+  {theme:'foi', ar:'الامتنان', t:'l-imtinân', fr:'la reconnaissance / la gratitude profonde', lvl:'advanced', ex_ar:'خصّنا نعبّرو على امتناننا لله', ex_fr:'Nous devons exprimer notre gratitude à Dieu'},
+  {theme:'foi', ar:'النصيحة', t:'n-naṣîḥa', fr:'le conseil', lvl:'core', ex_ar:'الكتاب المقدّس فيه نصايح مهمّة', ex_fr:'La Bible contient des conseils importants'},
+  {theme:'foi', ar:'التشجيع', t:'t-tašjiʿ', fr:'l\'encouragement', lvl:'core', ex_ar:'خصّنا نشجّعو بعضنا', ex_fr:'Nous devons nous encourager mutuellement'},
+  {theme:'foi', ar:'المواساة', t:'l-mwâsât', fr:'le réconfort / la consolation', lvl:'advanced', ex_ar:'الله كيواسي اللّي فيهم الحزن', ex_fr:'Dieu console ceux qui sont dans la tristesse'},
+  {theme:'foi', ar:'القدوة', t:'l-qudwa', fr:'l\'exemple à suivre / le modèle', lvl:'important', ex_ar:'النبي عيسى هو القدوة الحسنة', ex_fr:'Le prophète Jésus est le bon exemple à suivre'},
+  {theme:'foi', ar:'التضحية', t:'t-taḍḥiya', fr:'le sacrifice', lvl:'important', ex_ar:'النبي عيسى ضحّى بنفسو من أجل الناس', ex_fr:'Le prophète Jésus s\'est sacrifié pour les gens'},
+  {theme:'foi', ar:'الطاعة', t:'ṭ-ṭâʿa', fr:'l\'obéissance', lvl:'core', ex_ar:'الطاعة لله هي البداية ديال الحكمة', ex_fr:'L\'obéissance à Dieu est le début de la sagesse'},
+  {theme:'foi', ar:'الحكمة', t:'l-ḥikma', fr:'la sagesse', lvl:'core', ex_ar:'الله يعطي الحكمة لمن كيطلبها', ex_fr:'Dieu donne la sagesse à qui la demande'},
+  {theme:'foi', ar:'القيامة', t:'l-qiyâma', fr:'la résurrection générale / le jugement', lvl:'important', ex_ar:'الله وعد بالقيامة للموتى', ex_fr:'Dieu a promis la résurrection des morts'},
+  {theme:'foi', ar:'الوحي', t:'l-waḥy', fr:'la révélation / l\'inspiration divine', lvl:'advanced', ex_ar:'الكتاب المقدّس جاء بالوحي من الله', ex_fr:'La Bible est venue par la révélation de Dieu'},
+  {theme:'foi', ar:'المعجزة', t:'l-muʿjiza', fr:'le miracle', lvl:'core', ex_ar:'النبي عيسى دار معاجز كتيرة', ex_fr:'Le prophète Jésus a accompli de nombreux miracles'},
+  {theme:'foi', ar:'الإخلاص', t:'l-ixlâṣ', fr:'la sincérité / la fidélité', lvl:'important', ex_ar:'الله كيحبّ العبادة بالإخلاص', ex_fr:'Dieu aime l\'adoration sincère'},
+
+  // ── SOCIÉTÉ & QUOTIDIEN ─────────────────────────────────────
+  {theme:'relation', ar:'الحكومة', t:'l-ḥkûma', fr:'le gouvernement', lvl:'important', ex_ar:'ملكوت الله أحسن من أي حكومة', ex_fr:'Le Royaume de Dieu est meilleur que tout gouvernement'},
+  {theme:'relation', ar:'المجتمع', t:'l-mujtamaʿ', fr:'la société', lvl:'important', ex_ar:'المحبّة كتحسّن المجتمع', ex_fr:'L\'amour améliore la société'},
+  {theme:'relation', ar:'الدين', t:'d-dîn', fr:'la religion', lvl:'core', ex_ar:'الله ما كيفرّقش بين الناس حسب الدين', ex_fr:'Dieu ne distingue pas les gens selon leur religion'},
+  {theme:'relation', ar:'الجنسية', t:'l-jinsiyya', fr:'la nationalité', lvl:'important', ex_ar:'الله ما عندوش التفريق بالجنسية', ex_fr:'Dieu ne fait pas de distinction par nationalité'},
+  {theme:'relation', ar:'الكرم', t:'l-karam', fr:'la générosité / l\'hospitalité', lvl:'core', ex_ar:'إبراهيم كان معروف بالكرم', ex_fr:'Abraham était connu pour sa générosité'},
+  {theme:'relation', ar:'الصداقة', t:'ṣ-ṣdâqa', fr:'l\'amitié', lvl:'core', ex_ar:'الله كان صديق النبي إبراهيم', ex_fr:'Dieu était l\'ami du prophète Abraham'},
+  {theme:'relation', ar:'الزواج', t:'z-zwâj', fr:'le mariage', lvl:'core', ex_ar:'الله بارك الزواج من البداية', ex_fr:'Dieu a béni le mariage depuis le début'},
+  {theme:'relation', ar:'الوالدين', t:'l-wâlidayn', fr:'les parents', lvl:'core', ex_ar:'الله أمر باحترام الوالدين', ex_fr:'Dieu a ordonné de respecter les parents'},
+  {theme:'relation', ar:'الصراحة', t:'ṣ-ṣrâḥa', fr:'la franchise / l\'honnêteté', lvl:'important', ex_ar:'خصّنا نتكلّمو بالصراحة', ex_fr:'Nous devons parler avec franchise'},
+  {theme:'relation', ar:'الاحترام', t:'l-iḥtirâm', fr:'le respect', lvl:'core', ex_ar:'خصّنا نحترمو الجميع', ex_fr:'Nous devons respecter tout le monde'},
+
+  // ── CONTRAIRES UTILES ────────────────────────────────────────
+  {theme:'vie', ar:'الخير', t:'l-xîr', fr:'le bien / la bonté', lvl:'core', ex_ar:'الله هو مصدر الخير', ex_fr:'Dieu est la source du bien'},
+  {theme:'vie', ar:'الشرّ', t:'š-šarr', fr:'le mal', lvl:'core', ex_ar:'الله غادي يوقّف الشرّ', ex_fr:'Dieu va arrêter le mal'},
+  {theme:'vie', ar:'الحقيقة', t:'l-ḥaqîqa', fr:'la vérité / la réalité', lvl:'core', ex_ar:'كلام الله هو الحقيقة', ex_fr:'La parole de Dieu est la vérité'},
+  {theme:'vie', ar:'الكذب', t:'l-kdab', fr:'le mensonge', lvl:'core', ex_ar:'الله ما كيقبّلش الكذب', ex_fr:'Dieu n\'accepte pas le mensonge'},
+  {theme:'vie', ar:'القوّة', t:'l-quwwa', fr:'la force / la puissance', lvl:'core', ex_ar:'الله عندو القوّة على كلّشي', ex_fr:'Dieu a la puissance sur toutes choses'},
+  {theme:'vie', ar:'الضعف', t:'ḍ-ḍaʿf', fr:'la faiblesse', lvl:'important', ex_ar:'الله كيساعد الضعاف', ex_fr:'Dieu aide les faibles'},
+  {theme:'vie', ar:'الغنى', t:'l-ɣnâ', fr:'la richesse', lvl:'core', ex_ar:'الغنى الحقيقي هو رضا الله', ex_fr:'La vraie richesse c\'est la satisfaction de Dieu'},
+
+  // ── DERNIERS MOTS POUR COMPLÉTER 300 ────────────────────────
+  {theme:'action', ar:'يرسل', t:'yarsal', fr:'il envoie (une personne)', lvl:'core', ex_ar:'الله أرسل انبياءه للبشر', ex_fr:'Dieu a envoyé ses prophètes aux hommes'},
+  {theme:'action', ar:'يحيّد', t:'yḥayyad', fr:'il élimine / il écarte', lvl:'important', ex_ar:'الله غادي يحيّد كلّ ألم', ex_fr:'Dieu va éliminer toute douleur'},
+  {theme:'action', ar:'يجهد', t:'yjhad', fr:'il fait des efforts', lvl:'core', ex_ar:'خصّنا نجهدو باش نتعلّمو كلام الله', ex_fr:'Nous devons faire des efforts pour apprendre la parole de Dieu'},
+  {theme:'action', ar:'يشكر', t:'yškar', fr:'il remercie', lvl:'core', ex_ar:'خصّنا نشكرو الله على كلّ نعمة', ex_fr:'Nous devons remercier Dieu pour chaque bienfait'},
+  {theme:'action', ar:'يربّي', t:'yarbbi', fr:'il éduque / il élève (ses enfants)', lvl:'important', ex_ar:'خصّنا نربّيو أولادنا على كلام الله', ex_fr:'Nous devons éduquer nos enfants selon la parole de Dieu'},
+  {theme:'action', ar:'يجمع', t:'yjmaʿ', fr:'il rassemble / il amasse', lvl:'core', ex_ar:'الطيور ما كيجمعوش فالخزين', ex_fr:'Les oiseaux n\'amassent pas dans des greniers'},
+  {theme:'action', ar:'يسقى', t:'ysqi', fr:'il irrigue / il arrose', lvl:'advanced', ex_ar:'الله كيسقي الارض بالمطر', ex_fr:'Dieu irrigue la terre avec la pluie'},
+  {theme:'vie', ar:'الجوع', t:'l-jwʿ', fr:'la faim', lvl:'core', ex_ar:'الله كيبعد الجوع على اللّي كيثقو فيه', ex_fr:'Dieu éloigne la faim de ceux qui lui font confiance'},
+  {theme:'vie', ar:'الخبز', t:'l-xubz', fr:'le pain / la nourriture de base', lvl:'core', ex_ar:'الله كيعطينا خبزنا ديال كلّ نهار', ex_fr:'Dieu nous donne notre pain quotidien'},
+  {theme:'vie', ar:'السكنة', t:'s-skna', fr:'l\'abri / le logement', lvl:'core', ex_ar:'بزّاف دالناس ما عندهمش السكنة', ex_fr:'Beaucoup de personnes n\'ont pas d\'abri'},
+  {theme:'vie', ar:'الملابس', t:'l-mlâbas', fr:'les vêtements (pluriel)', lvl:'core', ex_ar:'الله كيرزق الناس بالملابس', ex_fr:'Dieu pourvoit les gens en vêtements'},
+  {theme:'vie', ar:'الكوارث', t:'l-kawâriṯ', fr:'les catastrophes', lvl:'important', ex_ar:'الله قادر يحمي الناس من الكوارث', ex_fr:'Dieu peut protéger les gens des catastrophes'},
+  {theme:'foi', ar:'المخطوطات', t:'l-maxyûṭât', fr:'les manuscrits', lvl:'advanced', ex_ar:'المخطوطات القديمة تثبت صحّة الكتاب المقدّس', ex_fr:'Les manuscrits anciens prouvent la fiabilité de la Bible'},
+  {theme:'foi', ar:'النسخ', t:'n-nusax', fr:'les copies / les exemplaires', lvl:'advanced', ex_ar:'هاد النسخ مكتوبة من ألفي سنة', ex_fr:'Ces copies ont été écrites il y a deux mille ans'},
+  {theme:'foi', ar:'الترجمة', t:'t-tarjama', fr:'la traduction', lvl:'important', ex_ar:'الترجمة ديال الكتاب المقدّس وصلت لكتر من 3000 لغة', ex_fr:'La traduction de la Bible a atteint plus de 3000 langues'},
+  {theme:'foi', ar:'السلالة', t:'s-sulâla', fr:'la descendance / la lignée', lvl:'advanced', ex_ar:'المسيح جاء من سلالة النبي إبراهيم', ex_fr:'Le Messie est venu de la descendance du prophète Abraham'},
+  {theme:'relation', ar:'العدو', t:'l-ʿaduww', fr:'l\'ennemi', lvl:'core', ex_ar:'خصّنا نبغيو حتّى عدونا', ex_fr:'Nous devons aimer même notre ennemi'},
+  {theme:'relation', ar:'الغريب', t:'l-ɣrîb', fr:'l\'étranger', lvl:'core', ex_ar:'السامري الصالح ساعد الغريب', ex_fr:'Le bon Samaritain a aidé l\'étranger'},
+  {theme:'connec', ar:'من أجل', t:'mn ajl', fr:'pour / à cause de / en raison de', lvl:'core', ex_ar:'النبي عيسى ضحّى من أجل الناس', ex_fr:'Le prophète Jésus s\'est sacrifié pour les gens'},
+  {theme:'connec', ar:'بدون', t:'bdûn', fr:'sans', lvl:'core', ex_ar:'بدون كلام الله ما عندنا اتجاه', ex_fr:'Sans la parole de Dieu nous n\'avons pas de direction'},
+  {theme:'connec', ar:'ضدّ', t:'ḍadd', fr:'contre', lvl:'core', ex_ar:'الله ضدّ الظلم', ex_fr:'Dieu est contre l\'injustice'},
+  {theme:'connec', ar:'عوض', t:'ʿwaḍ', fr:'au lieu de / à la place de', lvl:'advanced', ex_ar:'عوض ما نتفكّرو فالهمّ، نصلّيو', ex_fr:'Au lieu de penser à nos soucis, nous prions'},
+  {theme:'question', ar:'بأشنو سبب', t:'b-âšnu sabab', fr:'pour quelle raison ?', lvl:'advanced', ex_ar:'بأشنو سبب وعد الله بالبركات؟', ex_fr:'Pour quelle raison Dieu a-t-il promis des bénédictions ?'},
+  {theme:'temps', ar:'في النهاية', t:'f-n-nihâya', fr:'au bout du compte / en fin de compte', lvl:'important', ex_ar:'في النهاية الله غادي يحكم بالعدل', ex_fr:'Au bout du compte Dieu va juger avec justice'},
+  {theme:'temps', ar:'منذ', t:'munḏu', fr:'depuis (temps)', lvl:'important', ex_ar:'منذ البداية الله كيحبّ البشر', ex_fr:'Depuis le début Dieu aime les hommes'},
+  {theme:'vie', ar:'النور', t:'n-nûr', fr:'la lumière', lvl:'core', ex_ar:'كلام الله هو النور ديالنا', ex_fr:'La parole de Dieu est notre lumière'},
+  {theme:'vie', ar:'الظلام', t:'ẓ-ẓlâm', fr:'l\'obscurité / les ténèbres', lvl:'important', ex_ar:'الإيمان كيبعد الظلام من القلب', ex_fr:'La foi chasse l\'obscurité du cœur'},
+  {theme:'vie', ar:'الطريق المستقيم', t:'ṭ-ṭriq l-mustaqîm', fr:'le droit chemin', lvl:'core', ex_ar:'الله كيهدينا للطريق المستقيم', ex_fr:'Dieu nous guide vers le droit chemin'},
+  {theme:'action', ar:'يهدي', t:'yahdi', fr:'il guide / il oriente', lvl:'core', ex_ar:'الله كيهدي اللّي قلبو مفتوح', ex_fr:'Dieu guide celui dont le cœur est ouvert'},
+  {theme:'action', ar:'يتكلّم', t:'ytkallem', fr:'il parle', lvl:'core', ex_ar:'الله كيتكلّم معنا من خلال الكتاب المقدّس', ex_fr:'Dieu nous parle à travers la Bible'},
+  {theme:'foi', ar:'الروح القدس', t:'r-rûḥ l-quds', fr:'l\'Esprit saint', lvl:'advanced', ex_ar:'الانبياء كتبو بإلهام الروح القدس', ex_fr:'Les prophètes ont écrit sous l\'inspiration de l\'Esprit saint'},
+  {theme:'foi', ar:'الإلهام', t:'l-ilhâm', fr:'l\'inspiration divine', lvl:'advanced', ex_ar:'الكتاب المقدّس مكتوب بالإلهام من الله', ex_fr:'La Bible a été écrite par inspiration de Dieu'},
+  {theme:'relation', ar:'الجار', t:'l-jâr', fr:'le voisin', lvl:'core', ex_ar:'«خصّك تبغى جارك كيما راسك»', ex_fr:'« Tu dois aimer ton voisin comme toi-même »'},
+];
+
+
+let b1Known = new Set(JSON.parse(localStorage.getItem('b1Known') || '[]'));
+let b1ThemeFilter = 'all';
+
+function saveB1() {
+  try { localStorage.setItem('b1Known', JSON.stringify([...b1Known])); } catch(e) {}
+}
+
+function updateB1Progress() {
+  const total = B1_WORDS.length;
+  const known = b1Known.size;
+  const pct = Math.round(known / total * 100);
+  document.getElementById('b1-known-count').textContent = known;
+  document.getElementById('b1-pct').textContent = pct + '%';
+  document.getElementById('b1-bar').style.width = pct + '%';
+  document.getElementById('b1-bar-label').textContent = known + ' / ' + total;
+}
+
+function toggleB1Word(idx) {
+  const key = 'w' + idx;
+  const el = document.getElementById('b1w-' + idx);
+  if (!el) return;
+  if (b1Known.has(key)) {
+    b1Known.delete(key);
+    el.classList.remove('known');
+  } else {
+    b1Known.add(key);
+    el.classList.add('known');
+  }
+  // update check
+  el.querySelector('.b1-word-check').textContent = b1Known.has(key) ? '✓' : '';
+  saveB1();
+  updateB1Progress();
+}
+
+function toggleB1Detail(idx) {
+  const el = document.getElementById('b1w-' + idx);
+  if (el) el.classList.toggle('expanded');
+}
+
+function filterB1Theme(theme, btn) {
+  b1ThemeFilter = theme;
+  document.querySelectorAll('.b1-theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderB1();
+}
+
+function filterB1() { renderB1(); }
+
+function renderB1() {
+  const c = document.getElementById('b1-container');
+  const search = (document.getElementById('b1-search')?.value || '').toLowerCase();
+
+  let filtered = B1_WORDS.filter((w, i) => {
+    const matchTheme = b1ThemeFilter === 'all' || w.theme === b1ThemeFilter;
+    const matchSearch = !search || w.ar.includes(search) || w.fr.toLowerCase().includes(search) || w.t.toLowerCase().includes(search);
+    return matchTheme && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    c.innerHTML = '<div class="b1-empty">Aucun mot trouvé. Essaie un autre terme ou thème.</div>';
+    return;
+  }
+
+  // Group by theme
+  const themeNames = {
+    dieu: '🕌 Dieu & Nature divine',
+    foi: '📖 Foi, Bible & Ministère',
+    vie: '🌱 Vie, monde & qualités',
+    action: '⚡ Verbes d\'action clés',
+    relation: '🤝 Relations & personnes',
+    temps: '⏳ Temps & durée',
+    question: '❓ Questions & interrogation',
+    connec: '🔗 Connecteurs & structure',
+  };
+
+  const groups = {};
+  filtered.forEach((w, i) => {
+    const idx = B1_WORDS.indexOf(w);
+    if (!groups[w.theme]) groups[w.theme] = [];
+    groups[w.theme].push({ w, idx });
+  });
+
+  let html = '';
+  for (const [theme, items] of Object.entries(groups)) {
+    html += `<div class="b1-theme-group">
+      <div class="b1-theme-title">${themeNames[theme] || theme} <span class="b1-theme-count">${items.length}</span></div>
+      <div class="b1-word-grid">`;
+    items.forEach(({ w, idx }) => {
+      const key = 'w' + idx;
+      const isKnown = b1Known.has(key);
+      const lvlLabels = { core:'🟢 Essentiel', important:'🟡 Important', advanced:'🔵 Avancé' };
+      html += `<div class="b1-word${isKnown ? ' known' : ''}" id="b1w-${idx}">
+        <div class="b1-word-check" onclick="event.stopPropagation();toggleB1Word(${idx})">${isKnown ? '✓' : ''}</div>
+        <div class="b1-ar" onclick="toggleB1Detail(${idx})">${w.ar}</div>
+        <div class="b1-sep">·</div>
+        <div class="b1-translit" onclick="toggleB1Detail(${idx})">${w.t}</div>
+        <div class="b1-fr" onclick="toggleB1Detail(${idx})">${w.fr}</div>
+        <button class="speak-btn" data-speak="${idx}-word" onclick="speakIdx(${idx},'word')">🔊</button>
+        <div class="b1-level ${w.lvl}" onclick="toggleB1Detail(${idx})">${lvlLabels[w.lvl]}</div>
+        <div class="b1-word-detail">
+          <div class="b1-example-ar">${w.ex_ar} <button class="speak-btn" style="margin-right:6px" onclick="speakIdx(${idx},'ex')">🔊</button></div>
+          <div class="b1-example-fr">${w.ex_fr}</div>
+          <div class="b1-note">💡 Thème : ${themeNames[w.theme] || w.theme}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+  c.innerHTML = html;
+}
+
+function buildB1() {
+  renderB1();
+  updateB1Progress();
+}
+
+
+// Merge extra card categories
+Object.assign(CARDS_DATA, EXTRA_CARDS);
+
+// Merge extra quiz questions
+QUIZ_DATA.push(...EXTRA_QUIZ);
+
+// ── AUDIO ENGINE ──────────────────────────────────────────────
+function speak(text, lang = 'ar-MA') {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.82;
+  u.pitch = 1.0;
+  // Prefer Arabic voices
+  const voices = window.speechSynthesis.getVoices();
+  const arVoice = voices.find(v => v.lang.startsWith('ar')) || voices.find(v => v.lang.includes('ar'));
+  if (arVoice) u.voice = arVoice;
+  window.speechSynthesis.speak(u);
+}
+// Preload voices
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+function speakSection(idx) {
+  const sec = SECTIONS[idx];
+  if (!sec) return;
+  const text = sec.titleAr + '. ' + sec.ar.replace(/<[^>]+>/g, ' ').replace(/\s+/g,' ').substring(0, 300);
+  speak(text);
+}
+
+function speakIdx(idx, type) {
+  const w = B1_WORDS[idx];
+  if (!w) return;
+  speak(type === 'ex' ? w.ex_ar : w.ar);
+}
+
+
+// ── GUIDE from guide cards ─────────────────────────────────────
+function switchTabFromGuide(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(b => { if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + tab + "'")) b.classList.add('active'); });
+  if (tab === 'srs') { updateSrsStats(); renderSrsCard(); renderCalendar(); }
+}
+
+// Fix switchTab
+function switchTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'srs') { updateSrsStats(); renderSrsCard(); renderCalendar(); }
+}
+
+// ═══════════════════════════════════════
+//  SRS ENGINE — SM-2 Algorithm
+// ═══════════════════════════════════════
+
+const SRS_STORE = 'srs_data_v1';
+const SESSION_STORE = 'srs_session_v1';
+const STREAK_STORE = 'srs_streak_v1';
+
+let srsMode = 'flip';          // 'flip' | 'recall'
+let srsQueue = [];             // today's due cards
+let srsQueueIdx = 0;
+let srsCardRevealed = false;
+let srsSessionDone = 0;
+let srsRecallAnswered = false;
+
+// Load/save SRS data
+function srsLoad() {
+  try { return JSON.parse(localStorage.getItem(SRS_STORE) || '{}'); } catch(e) { return {}; }
+}
+function srsSave(data) {
+  try { localStorage.setItem(SRS_STORE, JSON.stringify(data)); } catch(e) {}
+}
+function sessionLoad() {
+  try { return JSON.parse(localStorage.getItem(SESSION_STORE) || '{}'); } catch(e) { return {}; }
+}
+function sessionSave(data) {
+  try { localStorage.setItem(SESSION_STORE, JSON.stringify(data)); } catch(e) {}
+}
+function streakLoad() {
+  try { return JSON.parse(localStorage.getItem(STREAK_STORE) || '{"dates":[],"lastMin":0}'); } catch(e) { return {dates:[],lastMin:0}; }
+}
+function streakSave(data) {
+  try { localStorage.setItem(STREAK_STORE, JSON.stringify(data)); } catch(e) {}
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0,10);
+}
+
+// SM-2 algorithm: quality 0–3 → 0=again, 1=hard, 2=good, 3=easy
+function sm2Update(card, quality) {
+  const q = quality; // 0,1,2,3 → map to SM-2 0-5
+  const q5 = [0, 2, 4, 5][q];
+  if (!card.n) { card.n = 0; card.ef = 2.5; card.interval = 1; }
+  if (q5 < 3) {
+    card.n = 0;
+    card.interval = 1;
+  } else {
+    if (card.n === 0) card.interval = 1;
+    else if (card.n === 1) card.interval = 6;
+    else card.interval = Math.round(card.interval * card.ef);
+    card.n += 1;
+  }
+  card.ef = Math.max(1.3, card.ef + 0.1 - (5 - q5) * (0.08 + (5 - q5) * 0.02));
+  const next = new Date();
+  next.setDate(next.getDate() + card.interval);
+  card.nextReview = next.toISOString().slice(0,10);
+  return card;
+}
+
+function buildSrsQueue() {
+  const data = srsLoad();
+  const today = todayStr();
+  srsQueue = [];
+  B1_WORDS.forEach((w, i) => {
+    const key = 'w' + i;
+    const card = data[key] || { n: 0, ef: 2.5, interval: 1, nextReview: today };
+    if (!card.nextReview || card.nextReview <= today) {
+      srsQueue.push({ idx: i, word: w, card });
+    }
+  });
+  // shuffle
+  for (let i = srsQueue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [srsQueue[i], srsQueue[j]] = [srsQueue[j], srsQueue[i]];
+  }
+  srsQueueIdx = 0;
+  srsSessionDone = 0;
+  srsCardRevealed = false;
+}
+
+function submitSrsRating(quality) {
+  if (srsQueueIdx >= srsQueue.length) return;
+  const item = srsQueue[srsQueueIdx];
+  const data = srsLoad();
+  const key = 'w' + item.idx;
+  const updated = sm2Update(data[key] || { n:0, ef:2.5, interval:1 }, quality);
+  data[key] = updated;
+  srsSave(data);
+  // If wrong (0 or 1), push to end of queue for re-review
+  if (quality <= 1) srsQueue.push({ idx: item.idx, word: item.word, card: updated });
+  srsQueueIdx++;
+  srsSessionDone++;
+  // mark today as studied
+  markStudyDay();
+  srsCardRevealed = false;
+  srsRecallAnswered = false;
+  updateSrsStats();
+  renderSrsCard();
+}
+
+function markStudyDay() {
+  const s = streakLoad();
+  const today = todayStr();
+  if (!s.dates.includes(today)) s.dates.push(today);
+  // update total session min
+  s.lastMin = (s.lastMin || 0);
+  streakSave(s);
+}
+
+function getStreak() {
+  const s = streakLoad();
+  const dates = [...new Set(s.dates)].sort();
+  if (!dates.length) return 0;
+  let streak = 0;
+  let d = new Date();
+  // check if studied today or yesterday
+  const today = todayStr();
+  const lastDate = dates[dates.length-1];
+  if (lastDate < today) {
+    const diff = (new Date(today) - new Date(lastDate)) / 86400000;
+    if (diff > 1) return 0; // streak broken
+  }
+  for (let i = dates.length - 1; i >= 0; i--) {
+    const expected = new Date(d);
+    expected.setDate(expected.getDate());
+    const ds = dates[i];
+    const expected2 = new Date();
+    expected2.setDate(expected2.getDate() - streak);
+    if (ds === expected2.toISOString().slice(0,10)) {
+      streak++;
+    } else break;
+  }
+  return streak;
+}
+
+function updateSrsStats() {
+  const data = srsLoad();
+  const today = todayStr();
+  let due = 0;
+  B1_WORDS.forEach((w, i) => {
+    const key = 'w' + i;
+    const card = data[key] || { nextReview: today };
+    if (!card.nextReview || card.nextReview <= today) due++;
+  });
+  document.getElementById('srs-due-count').textContent = Math.max(0, due - srsSessionDone);
+  document.getElementById('srs-done-count').textContent = srsSessionDone;
+  const streak = getStreak();
+  document.getElementById('srs-streak').textContent = streak + (streak > 0 ? '🔥' : '');
+}
+
+function renderSrsCard() {
+  const area = document.getElementById('srs-card-area');
+  if (!area) return;
+
+  if (srsQueueIdx >= srsQueue.length) {
+    area.innerHTML = `
+      <div class="srs-done">
+        <div class="sd-icon">🌟</div>
+        <div class="sd-title">Révisions du jour terminées !</div>
+        <div class="sd-ar">مبروك! ربّي يبارك فيك</div>
+        <div class="sd-msg">Tu as révisé tous tes mots pour aujourd'hui. Reviens demain pour la prochaine session. La courbe d'oubli travaille pour toi.</div>
+        <button class="btn-srs-reset" onclick="buildSrsQueue();renderSrsCard();updateSrsStats();">Recommencer la session ↺</button>
+      </div>`;
+    return;
+  }
+
+  const item = srsQueue[srsQueueIdx];
+  const w = item.word;
+  const total = srsQueue.length;
+  const prog = Math.round(srsQueueIdx / total * 100);
+
+  if (srsMode === 'flip') {
+    if (!srsCardRevealed) {
+      area.innerHTML = `
+        <div style="background:var(--parchment);border-radius:6px;height:6px;margin-bottom:14px;overflow:hidden">
+          <div style="height:100%;width:${prog}%;background:var(--gold);border-radius:6px;transition:width 0.3s"></div>
+        </div>
+        <div class="srs-card" onclick="revealSrsCard()" style="cursor:pointer">
+          <span class="srs-card-num">${srsQueueIdx+1} / ${total}</span>
+          <div class="srs-card-fr">${w.fr}</div>
+          <div class="srs-card-hint">Touche pour voir en darija →</div>
+        </div>`;
+    } else {
+      area.innerHTML = `
+        <div style="background:var(--parchment);border-radius:6px;height:6px;margin-bottom:14px;overflow:hidden">
+          <div style="height:100%;width:${prog}%;background:var(--gold);border-radius:6px;"></div>
+        </div>
+        <div class="srs-card">
+          <span class="srs-card-num">${srsQueueIdx+1} / ${total}</span>
+          <div class="srs-card-ar">${w.ar}</div>
+          <div class="srs-card-translit">${w.t}</div>
+          <div class="srs-card-fr" style="color:rgba(255,255,255,0.75);font-size:0.9rem">${w.fr}</div>
+          <div class="srs-card-example">${w.ex_ar}</div>
+          <button class="speak-btn-lg" onclick="speakIdx(srsQueue[srsQueueIdx].idx,'word')">🔊 Mot</button>
+          <button class="speak-btn-lg" onclick="speakIdx(srsQueue[srsQueueIdx].idx,'ex')">🔊 Exemple</button>
+        </div>
+        <div class="srs-ratings">
+          <button class="srs-rating r0" onclick="submitSrsRating(0)"><span class="ri">😰</span>Oublié</button>
+          <button class="srs-rating r1" onclick="submitSrsRating(1)"><span class="ri">😕</span>Difficile</button>
+          <button class="srs-rating r2" onclick="submitSrsRating(2)"><span class="ri">🙂</span>Bien</button>
+          <button class="srs-rating r3" onclick="submitSrsRating(3)"><span class="ri">😄</span>Facile</button>
+        </div>`;
+    }
+  } else {
+    // Recall mode
+    area.innerHTML = `
+      <div style="background:var(--parchment);border-radius:6px;height:6px;margin-bottom:14px;overflow:hidden">
+        <div style="height:100%;width:${prog}%;background:var(--gold);border-radius:6px;"></div>
+      </div>
+      <div class="srs-card">
+        <span class="srs-card-num">${srsQueueIdx+1} / ${total}</span>
+        <div class="srs-card-fr">${w.fr}</div>
+        <div class="srs-card-hint">Écris la traduction en darija ↓</div>
+      </div>
+      <div class="recall-input-wrap">
+        <input class="recall-input" id="recall-inp" type="text" placeholder="اكتب بالدارجة…" dir="rtl"
+          onkeydown="if(event.key==='Enter')checkRecall()">
+        <button class="recall-check-btn" onclick="checkRecall()">Vérifier ✓</button>
+        <div class="recall-feedback" id="recall-fb"></div>
+      </div>
+      <div id="recall-ratings" style="display:none">
+        <div class="srs-card" style="margin-bottom:12px">
+          <div class="srs-card-ar">${w.ar}</div>
+          <div class="srs-card-translit">${w.t}</div>
+          <div class="srs-card-example">${w.ex_ar}</div>
+        </div>
+        <div class="srs-ratings">
+          <button class="srs-rating r0" onclick="submitSrsRating(0)"><span class="ri">😰</span>Faux</button>
+          <button class="srs-rating r1" onclick="submitSrsRating(1)"><span class="ri">😕</span>Difficile</button>
+          <button class="srs-rating r2" onclick="submitSrsRating(2)"><span class="ri">🙂</span>Bien</button>
+          <button class="srs-rating r3" onclick="submitSrsRating(3)"><span class="ri">😄</span>Parfait</button>
+        </div>
+      </div>`;
+    setTimeout(() => { const el = document.getElementById('recall-inp'); if(el) el.focus(); }, 100);
+  }
+}
+
+function revealSrsCard() {
+  srsCardRevealed = true;
+  renderSrsCard();
+}
+
+function checkRecall() {
+  if (srsRecallAnswered) return;
+  const inp = document.getElementById('recall-inp');
+  const fb = document.getElementById('recall-fb');
+  const ratings = document.getElementById('recall-ratings');
+  if (!inp || !fb || !ratings) return;
+  const val = inp.value.trim();
+  const w = srsQueue[srsQueueIdx].word;
+  // Simple check: strip tashkeel and compare core
+  const normalize = s => s.replace(/[\u064B-\u065F]/g,'').replace(/أ|إ|آ/g,'ا').replace(/ة/g,'ه').trim();
+  const isCorrect = normalize(val) === normalize(w.ar);
+  srsRecallAnswered = true;
+  inp.className = 'recall-input ' + (isCorrect ? 'correct' : 'wrong');
+  fb.className = 'recall-feedback ' + (isCorrect ? 'ok' : 'ko');
+  fb.textContent = isCorrect ? '✓ صحيح! Parfait !' : `✗ La réponse : ${w.ar} (${w.t})`;
+  ratings.style.display = 'block';
+}
+
+function setSrsMode(mode, btn) {
+  srsMode = mode;
+  document.querySelectorAll('.srs-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  srsCardRevealed = false;
+  srsRecallAnswered = false;
+  buildSrsQueue();
+  renderSrsCard();
+}
+
+// ── CALENDAR ──────────────────────────────────────────────────
+function renderCalendar() {
+  const grid = document.getElementById('cal-grid');
+  const label = document.getElementById('streak-label');
+  if (!grid) return;
+  const s = streakLoad();
+  const studiedDates = new Set(s.dates || []);
+  const today = new Date();
+  const todayS = todayStr();
+  const days = [];
+  for (let i = 20; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    days.push(d);
+  }
+  const dayNames = ['Di','Lu','Ma','Me','Je','Ve','Sa'];
+  grid.innerHTML = days.map(d => {
+    const ds = d.toISOString().slice(0,10);
+    const isToday = ds === todayS;
+    const studied = studiedDates.has(ds);
+    return `<div class="cal-day${studied?' studied':''}${isToday?' today':''}">
+      <span class="cd-n">${d.getDate()}</span>
+      <span class="cd-l">${dayNames[d.getDay()]}</span>
+    </div>`;
+  }).join('');
+  const streak = getStreak();
+  label.textContent = streak > 1 ? `🔥 ${streak} jours consécutifs !` : streak === 1 ? '✅ Tu as étudié aujourd\'hui' : 'Commence ta série aujourd\'hui !';
+}
+
+// ── SESSION TIMER ─────────────────────────────────────────────
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+let todayMinutes = 0;
+
+function timerStart() {
+  if (timerRunning) return;
+  timerRunning = true;
+  document.getElementById('timer-start-btn').style.display = 'none';
+  document.getElementById('timer-stop-btn').style.display = 'inline-block';
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    if (timerSeconds % 60 === 0) {
+      todayMinutes++;
+      document.getElementById('today-min').textContent = todayMinutes + ' min';
+      // Save to streak
+      const s = streakLoad();
+      s.lastMin = todayMinutes;
+      markStudyDay();
+      streakSave(s);
+      renderCalendar();
+    }
+    const m = String(Math.floor(timerSeconds/60)).padStart(2,'0');
+    const s2 = String(timerSeconds%60).padStart(2,'0');
+    document.getElementById('timer-display').textContent = m + ':' + s2;
+  }, 1000);
+}
+
+function timerStop() {
+  timerRunning = false;
+  clearInterval(timerInterval);
+  document.getElementById('timer-start-btn').style.display = 'inline-block';
+  document.getElementById('timer-stop-btn').style.display = 'none';
+}
+
+function timerReset() {
+  timerStop();
+  timerSeconds = 0;
+  document.getElementById('timer-display').textContent = '00:00';
+}
+
+// ── INIT SRS ──────────────────────────────────────────────────
+function initSrs() {
+  buildSrsQueue();
+  updateSrsStats();
+  renderCalendar();
+}
+
+
+buildReader();
+buildCategoryTabs();
+renderCard();
+initQuiz();
+buildFillExercises();
+buildExpressions();
+buildB1();
+initSrs();
+</script>
+</body>
+</html>
